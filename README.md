@@ -19,8 +19,28 @@ Python, Flask, HTML, CSS, JavaScript, SQLite and scikit-learn.
 ## Current Status
 Sprint 1: interface design, database design and project setup.
 
-## Local Setup
-Installation and run instructions will be added once the starter application is working.
+## Local Setup — Windows PowerShell
+
+Requires Python 3.13 and Git. Run these commands from the cloned repository folder.
+
+1. Create a virtual environment:
+   ```powershell
+   py -3.13 -m venv .venv
+   ```
+
+2. Install dependencies:
+   ```powershell
+   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+   ```
+
+3. Start the application:
+   ```powershell
+   .\.venv\Scripts\python.exe -m flask --app app run
+   ```
+
+4. Open http://127.0.0.1:5000 in your browser.
+
+Press Ctrl + C in the terminal to stop the server.
 
 ## Data
 Development and testing will use synthetic requests and demonstration accounts.
