@@ -44,3 +44,10 @@ Press Ctrl + C in the terminal to stop the server.
 
 ## Data
 Development and testing will use synthetic requests and demonstration accounts.
+
+## Database Documentation
+
+See [Database Setup](docs/database-setup.md) for initialisation instructions,
+demonstration accounts and implementation follow-up.
+
+See [Database ERD](docs/database-erd.drawio.png) for the database design.
