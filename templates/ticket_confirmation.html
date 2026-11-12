@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Confirmation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Student Support Portal</h1>
+        <nav>
+            <a href="/">Submit Request</a>
+            <a href="#">My Tickets</a>
+        </nav>
+    </header>
+
+    <main id="ticket-confirmation">
+        <h2>Ticket Confirmation</h2>
+
+        <section>
+            <h3>Request for Further Assistance</h3>
+            <p>Your escalation request has been received.</p>
+        </section>
+
+        <section>
+            <h3>Original Issue</h3>
+            <p>{{ description }}</p>
+        </section>
+
+        <section>
+            <h3>Ticket ID</h3>
+            <p>{{ ticket_id }}</p>
+        </section>
+
+        <section>
+            <h3>Ticket Status</h3>
+            <p>{{ status }}</p>
+        </section>
+
+        <p><strong>Demo only:</strong> No ticket has been saved yet.</p>
+
+        <a href="/">Submit Another Request</a>
+    </main>
+</body>
+</html>

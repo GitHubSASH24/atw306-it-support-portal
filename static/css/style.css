@@ -1,0 +1,207 @@
+
+/* General layout */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #211936;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 48px;
+    border-bottom: 1px solid #514568;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+nav {
+    display: flex;
+    gap: 32px;
+}
+
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+/* Main content */
+main {
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 0 32px;
+}
+
+main h2 {
+    font-size: 30px;
+    margin-bottom: 40px;
+}
+
+/* Request form */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+label {
+    font-size: 18px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 260px;
+    padding: 20px;
+    background-color: #302a40;
+    border: 1px solid #675b7b;
+    border-radius: 8px;
+    color: #ffffff;
+    font: inherit;
+    resize: vertical;
+}
+
+textarea::placeholder {
+    color: #b5aec3;
+}
+
+textarea:focus {
+    outline: 2px solid #a58de0;
+}
+
+/* Submit button */
+button {
+    align-self: flex-end;
+    padding: 14px 30px;
+    background-color: #7655b5;
+    border: none;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #8d6bc9;
+}
+
+/* Smaller screens */
+@media (max-width: 600px) {
+    header {
+        padding: 20px;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    main {
+        margin: 36px auto;
+        padding: 0 20px;
+    }
+
+    main h2 {
+        font-size: 24px;
+    }
+}
+
+
+/* AI Support Suggestions page */
+#support-suggestions section {
+    margin-bottom: 32px;
+}
+
+#support-suggestions section h3 {
+    margin-bottom: 12px;
+}
+
+#support-suggestions section p {
+    line-height: 1.6;
+}
+
+
+/* Ticket Confirmation page */
+#ticket-confirmation section {
+    margin-bottom: 32px;
+}
+
+#ticket-confirmation section h3 {
+    margin-bottom: 12px;
+}
+
+#ticket-confirmation section p {
+    line-height: 1.6;
+}
+
+#ticket-confirmation a {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 24px;
+    background-color: #7952b3;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+#ticket-confirmation a:hover {
+    background-color: #6843a0;
+}
+
+
+/* Issue Resolved page */
+#issue-resolved section {
+    margin-bottom: 32px;
+}
+
+#issue-resolved section h3 {
+    margin-bottom: 16px;
+}
+
+#issue-resolved section p {
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+#issue-resolved a {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 12px 24px;
+    background-color: #7952b3;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+#issue-resolved a:hover {
+    background-color: #6843a0;
+}
+
+
+/* Page 2 action buttons */
+.suggestion-actions {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 16px;
+    margin-top: 32px;
+}
+
+.suggestion-actions form {
+    display: block;
+    width: auto;
+    margin: 0;
+}
+
+.suggestion-actions button {
+    width: auto;
+    margin: 0;
+}
