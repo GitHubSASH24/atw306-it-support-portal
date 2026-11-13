@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Support Suggestions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <header>
+        <h1>Student Support Portal</h1>
+        <nav>
+            <a href="/">Submit Request</a>
+            <a href="#">My Tickets</a>
+        </nav>
+    </header>
+
+    <main id="support-suggestions">
+        <h2>AI Support Suggestions</h2>
+
+
+        <section>
+            <h3>Your Issue</h3>
+            <p id="original-description">
+                {{ description if description else "No issue description provided." }}
+            </p>
+        </section>
+
+
+
+        <section>
+            <h3>AI Suggested Category</h3>
+            <p>{{ category | default("Not available (Demo)") }}</p>
+        </section>
+
+
+
+        <section>
+            <h3>Troubleshooting Guidance</h3>
+            <p>{{ guidance | default("Not available (Demo)") }}</p>
+        </section>
+
+
+
+
+
+        <div class="suggestion-actions">
+            <form action="{{ url_for('resolved') }}" method="GET">
+                <button type="submit">Issue Resolved</button>
+            </form>
+
+            <form action="{{ url_for('escalate') }}" method="POST">
+                <input type="hidden" name="description" value="{{ description }}">
+                <button type="submit">Request Further Assistance</button>
+            </form>
+        </div>
+
+
+    </main>
+</body>
+
+</html>

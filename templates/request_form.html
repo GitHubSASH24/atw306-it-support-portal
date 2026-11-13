@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit a Support Request</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Student Support Portal</h1>
+        <nav>
+            <a href="/">Submit Request</a>
+            <a href="#">My Tickets</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Submit a Support Request</h2>
+
+        <form id="request-form" action="{{ url_for('suggestions') }}" method="POST">
+            <label for="issue-description">Issue Description *</label>
+
+            <textarea
+                id="issue-description"
+                name="description"
+                placeholder="Please describe your issue in detail..."
+                rows="8"
+                required
+            ></textarea>
+
+            <button type="submit">Submit Request</button>
+        </form>
+    </main>
+<script src="{{ url_for('static', filename='js/request_form.js') }}"></script>
+</body>
+</html>
