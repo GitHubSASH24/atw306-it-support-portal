@@ -1,47 +1,144 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ticket Confirmation</title>
+
+    <title>
+        Ticket Confirmation | Student Support Portal
+    </title>
+
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
+
 <body>
+
+    <!-- HEADER -->
     <header>
         <h1>Student Support Portal</h1>
+
         <nav>
-            <a href="/">Submit Request</a>
-            <a href="#">My Tickets</a>
+            <a href="{{ url_for('home') }}">
+                Submit Request
+            </a>
+
+            <span class="nav-placeholder" title="Coming Soon">
+                My Tickets (Coming Soon)
+            </span>
         </nav>
     </header>
 
+    <!-- MAIN CONTENT -->
     <main id="ticket-confirmation">
-        <h2>Ticket Confirmation</h2>
 
-        <section>
-            <h3>Request for Further Assistance</h3>
-            <p>Your escalation request has been received.</p>
+        <!-- SUCCESS MESSAGE -->
+        <section class="confirmation-section" role="status">
+
+            <h2>Support Ticket Created Successfully</h2>
+
+            <p class="success-message">
+                Your support request has been submitted.
+                The IT Support team can now provide
+                further assistance with your issue.
+            </p>
+
         </section>
 
-        <section>
-            <h3>Original Issue</h3>
-            <p>{{ description }}</p>
+        <!-- TICKET DETAILS -->
+        <section class="ticket-details">
+
+            <h3>Your Support Ticket Details</h3>
+
+            <div class="ticket-details-box">
+
+                <div class="ticket-details-grid">
+
+                    <div class="ticket-field ticket-id-field">
+                        <span class="ticket-field-label">
+                            Ticket Number
+                        </span>
+                        <span id="ticket-id" class="ticket-id-value">{{ ticket_id }}</span>
+                    </div>
+
+                    <div class="ticket-field">
+                        <span class="ticket-field-label">
+                            Ticket Status
+                        </span>
+                        <span id="ticket-status" class="ticket-status-badge">{{ status }}</span>
+                    </div>
+
+                    <div class="ticket-field">
+                        <span class="ticket-field-label">
+                            Suggested Category
+                        </span>
+                        <span id="ticket-category" class="ticket-category-value">{{ category }}</span>
+                    </div>
+
+                    <div class="ticket-field">
+                        <span class="ticket-field-label">
+                            Date and Time Created
+                        </span>
+                        <span id="ticket-created-at">
+                            {{ created_at }}
+                        </span>
+                    </div>
+
+                </div>
+
+                <div class="ticket-description-field">
+                    <span class="ticket-field-label">
+                        Issue Description
+                    </span>
+                    <p id="ticket-description">{{ description }}</p>
+                </div>
+
+            </div>
+
         </section>
 
-        <section>
-            <h3>Ticket ID</h3>
-            <p>{{ ticket_id }}</p>
+        <!-- NEXT STEPS -->
+        <section class="next-steps">
+
+            <h3>
+                What Happens Next?
+                <span class="step-indicator">
+                    Step 4 of 4 · Completed
+                </span>
+            </h3>
+
+            <p>
+                Your ticket has been created.
+                Keep your ticket number for future reference.
+                The IT Support team will review your request
+                and provide further assistance.
+            </p>
+
         </section>
 
-        <section>
-            <h3>Ticket Status</h3>
-            <p>{{ status }}</p>
+        <!-- ACTION BUTTONS -->
+        <section class="confirmation-actions">
+
+            <a href="{{ url_for('home') }}" class="button confirmation-secondary-button">
+                Submit Another Request
+            </a>
+
+            <button type="button" onclick="window.print()" class="confirmation-print-button">
+                Print Ticket Confirmation
+            </button>
+
         </section>
 
-        <p><strong>Demo only:</strong> No ticket has been saved yet.</p>
-
-        <a href="/">Submit Another Request</a>
     </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>
+            &copy; 2026 Student Support Portal.
+            AI-Assisted IT Support Request System.
+        </p>
+    </footer>
+
 </body>
+
 </html>
