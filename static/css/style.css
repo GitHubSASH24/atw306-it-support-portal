@@ -205,3 +205,357 @@ button:hover {
     width: auto;
     margin: 0;
 }
+
+
+/* Request Form page improvements */
+#request-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#request-form #description-help {
+    color: #b5aec3;
+    font-size: 13px;
+}
+
+/* Support process steps */
+.support-steps {
+    line-height: 1.8;
+    padding-left: 24px;
+}
+
+.support-steps li {
+    margin-bottom: 8px;
+}
+
+.support-steps .current-step {
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.step-indicator {
+    display: inline-block;
+    margin-left: 10px;
+    padding: 3px 9px;
+    background-color: #7655b5;
+    border-radius: 5px;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: normal;
+}
+
+/* Footer */
+footer {
+    padding: 24px 48px;
+    text-align: center;
+    color: #a69bb8;
+    font-size: 12px;
+}
+
+footer p {
+    margin: 0;
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+    footer {
+        padding: 20px;
+    }
+
+    .step-indicator {
+        margin-left: 6px;
+    }
+}
+
+
+/* Suggestions page improvements */
+
+/* Category label */
+#support-suggestions .category-label {
+    display: inline-block;
+    padding: 5px 12px;
+    margin-left: 6px;
+    background-color: #514568;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Highlight troubleshooting guidance */
+#support-suggestions .guidance-box {
+    background-color: #302a40;
+    border-left: 4px solid #a58de0;
+    border-radius: 8px;
+    padding: 20px 24px;
+}
+
+#support-suggestions .guidance-box p {
+    margin: 0;
+    line-height: 1.7;
+    font-size: 17px;
+}
+
+/* Action buttons */
+#support-suggestions .suggestion-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+#support-suggestions .suggestion-actions form {
+    display: block;
+    width: auto;
+    margin: 0;
+}
+
+#support-suggestions .suggestion-actions .button,
+#support-suggestions .suggestion-actions button {
+    display: inline-block;
+    padding: 14px 24px;
+    background-color: #7655b5;
+    border: none;
+    border-radius: 8px;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: normal;
+    line-height: normal;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#support-suggestions .suggestion-actions .button:hover,
+#support-suggestions .suggestion-actions button:hover {
+    background-color: #8d6bc9;
+}
+
+#support-suggestions #escalate-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* Escalation information */
+#support-suggestions .ticket-information ol {
+    padding-left: 24px;
+    line-height: 1.8;
+}
+
+#support-suggestions .ticket-information li {
+    margin-bottom: 8px;
+}
+
+/* Secondary action */
+#support-suggestions .back-action {
+    margin-top: 24px;
+}
+
+#support-suggestions .secondary-button {
+    display: inline-block;
+    padding: 12px 20px;
+    background-color: transparent;
+    border: 1px solid #a58de0;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 15px;
+    text-decoration: none;
+}
+
+#support-suggestions .secondary-button:hover {
+    background-color: #302a40;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+    #support-suggestions .suggestion-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #support-suggestions .suggestion-actions form,
+    #support-suggestions .suggestion-actions .button,
+    #support-suggestions .suggestion-actions button {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+
+/* Ticket Confirmation page improvements */
+
+/* Success message */
+#ticket-confirmation .success-message {
+    color: #d1c8e0;
+    line-height: 1.7;
+}
+
+/* Ticket details container */
+#ticket-confirmation .ticket-details-box {
+    background-color: #302a40;
+    border: 1px solid #514568;
+    border-radius: 10px;
+    padding: 28px;
+}
+
+/* Ticket details grid */
+#ticket-confirmation .ticket-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+}
+
+#ticket-confirmation .ticket-field {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+}
+
+#ticket-confirmation .ticket-field-label {
+    display: block;
+    color: #b5aec3;
+    font-size: 14px;
+}
+
+/* Highlight ticket number */
+#ticket-confirmation .ticket-id-value {
+    font-size: 28px;
+    font-weight: bold;
+    color: #ffffff;
+    overflow-wrap: anywhere;
+}
+
+/* Highlight ticket status */
+#ticket-confirmation .ticket-status-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    background-color: #7655b5;
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Category */
+#ticket-confirmation .ticket-category-value {
+    display: inline-block;
+    padding: 5px 12px;
+    background-color: #514568;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Description */
+#ticket-confirmation .ticket-description-field {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid #514568;
+}
+
+#ticket-confirmation #ticket-description {
+    margin: 12px 0 0;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+/* Next steps */
+#ticket-confirmation .next-steps h3 {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#ticket-confirmation .next-steps .step-indicator {
+    margin-left: 0;
+}
+
+#ticket-confirmation .next-steps p {
+    color: #d1c8e0;
+    line-height: 1.7;
+}
+
+/* Action buttons */
+#ticket-confirmation .confirmation-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+}
+
+#ticket-confirmation .confirmation-secondary-button {
+    display: inline-block;
+    margin: 0;
+    padding: 14px 24px;
+    background-color: transparent;
+    border: 1px solid #a58de0;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 16px;
+    text-decoration: none;
+}
+
+#ticket-confirmation .confirmation-secondary-button:hover {
+    background-color: #514568;
+}
+
+#ticket-confirmation .confirmation-print-button {
+    display: inline-block;
+    margin: 0;
+    padding: 14px 24px;
+    background-color: #7655b5;
+    border: none;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#ticket-confirmation .confirmation-print-button:hover {
+    background-color: #8d6bc9;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+    #ticket-confirmation .ticket-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #ticket-confirmation .ticket-details-box {
+        padding: 20px;
+    }
+}
+
+/* Suggestions page step indicators */
+#support-suggestions .troubleshooting-guidance h3,
+#support-suggestions .support-actions h3 {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#support-suggestions .step-indicator {
+    margin-left: 0;
+}
+
+/* Step 3 spacing */
+#support-suggestions .support-actions h3 {
+    margin-bottom: 0;
+}
+
+#support-suggestions .support-actions .suggestion-actions {
+    margin-top: 28px;
+}
+
+/* Navigation placeholder */
+.nav-placeholder {
+    color: #a69bb8;
+    font-size: 16px;
+    cursor: default;
+}
