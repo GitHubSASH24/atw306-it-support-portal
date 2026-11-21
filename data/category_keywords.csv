@@ -1,0 +1,41 @@
+﻿id,text,category
+1,password,ACCOUNT
+2,login,ACCOUNT
+3,sign in,ACCOUNT
+4,authentication,ACCOUNT
+5,account locked,ACCOUNT
+6,credentials,ACCOUNT
+7,password reset,ACCOUNT
+8,verification code,ACCOUNT
+9,access denied,ACCOUNT
+10,MFA,ACCOUNT
+11,installation,SOFTWARE
+12,update,SOFTWARE
+13,crash,SOFTWARE
+14,freeze,SOFTWARE
+15,application,SOFTWARE
+16,uninstall,SOFTWARE
+17,compatibility,SOFTWARE
+18,software error,SOFTWARE
+19,not responding,SOFTWARE
+20,activation,SOFTWARE
+21,Wi-Fi,NETWORK
+22,internet,NETWORK
+23,connection timeout,NETWORK
+24,disconnected,NETWORK
+25,router,NETWORK
+26,DNS,NETWORK
+27,VPN,NETWORK
+28,network outage,NETWORK
+29,bandwith,NETWORK
+30,ethernet,NETWORK
+31,microphone,AUDIO
+32,speaker,AUDIO
+33,headset,AUDIO
+34,no sound,AUDIO
+35,muted,AUDIO
+36,volume,AUDIO
+37,audio output,AUDIO
+38,audio input,AUDIO
+39,echo,AUDIO
+40,static noise,AUDIO
