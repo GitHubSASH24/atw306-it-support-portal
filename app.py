@@ -1,48 +1,231 @@
 
-from flask import Flask, render_template, request
+import json
+import os
+from pathlib import Path
+import sqlite3
+
+from flask import Flask, g, render_template, request
+
+from classifier import build_classifier
 
 app = Flask(__name__)
+
+DATABASE = Path(app.root_path) / "instance" / "support_portal.db"
+
+# Identity is controlled by Flask, not by the browser.
+DEMO_EMAIL = "student@example.com"
+MAX_DESCRIPTION_LENGTH = 5000
+classify = build_classifier(
+    DATABASE.with_name("classifier.joblib"),
+    mode=os.environ.get("PORTAL_CLASSIFIER", "keyword"),
+    logger=app.logger,
+)
+
+
+def get_db():
+    if "db" not in g:
+        if not DATABASE.is_file():
+            raise RuntimeError(
+                "Database missing. Check instance/support_portal.db"
+            )
+
+        db = sqlite3.connect(DATABASE, timeout=10)
+        db.row_factory = sqlite3.Row
+        db.execute("PRAGMA foreign_keys = ON")
+        g.db = db
+
+    return g.db
+
+
+@app.teardown_appcontext
+def close_db(error=None):
+    db = g.pop("db", None)
+    if db is not None:
+        db.close()
+
+
+def validate_description(raw):
+    if not isinstance(raw, str):
+        return None, "Please describe your IT issue."
+
+    if not raw.strip():
+        return None, "Description cannot be empty."
+
+    if len(raw) > MAX_DESCRIPTION_LENGTH:
+        return None, "Maximum 5000 characters allowed."
+
+    return raw, None
+
+
+def get_guidance(category):
+    guide = get_db().execute(
+        """
+        SELECT troubleshooting_steps
+        FROM knowledge_guides
+        WHERE category = ?
+        ORDER BY guide_id
+        LIMIT 1
+        """,
+        (category,)
+    ).fetchone()
+
+    if guide:
+        return guide["troubleshooting_steps"], False
+
+    return (
+        "Restart the affected device or application. "
+        "If the issue continues, escalate to IT support."
+    ), True
+
 
 @app.get("/")
 def home():
     return render_template("request_form.html")
 
+
 @app.route("/suggestions", methods=["GET", "POST"])
 def suggestions():
-    if request.method == "POST":
-        description = request.form.get("description", "").strip()
-
-        if not description:
-            return render_template("request_form.html"), 400
-
+    if request.method == "GET":
         return render_template(
             "support_suggestions.html",
-    description=description,
-    category="Network / Wi-Fi (Demo)",
-    guidance="Try reconnecting to the university Wi-Fi network. If the issue persists, restart your device."
+            description="",
+            category="",
+            guidance=""
         )
+
+    description, error = validate_description(
+        request.form.get("description")
+    )
+
+    if error:
+        return render_template(
+            "request_form.html",
+            error=error
+        ), 400
+
+    category = classify(description)
+
+    try:
+        guidance, is_general_guidance = get_guidance(category)
+    except (sqlite3.Error, RuntimeError):
+        app.logger.exception("Unable to load guidance")
+        return "Suggestions temporarily unavailable.", 503
 
     return render_template(
         "support_suggestions.html",
-        description=""
+        description=description,
+        category=category,
+        guidance=guidance,
+        is_general_guidance=is_general_guidance
     )
 
 
 @app.post("/escalate")
 def escalate():
-    description = request.form.get("description", "").strip()
+    # JSON preserves the whitespace of the original form submission.
+    # The plain field also supports existing direct POST callers.
+    raw = request.form.get("description")
+    if "description_json" in request.form:
+        try:
+            raw = json.loads(request.form["description_json"])
+        except ValueError:
+            return "Invalid issue description.", 400
 
-    if not description:
-        return "Issue description is required.", 400
+    description, error = validate_description(raw)
 
+    if error:
+        return error, 400
+
+    # Never trust a user_id or category sent by the browser.
+    category = classify(description)
+
+    try:
+        db = get_db()
+
+        # Resolve the demonstration user from the database.
+        user = db.execute(
+            """
+            SELECT user_id
+            FROM users
+            WHERE email = ? AND role = 'STUDENT'
+            """,
+            (DEMO_EMAIL,)
+        ).fetchone()
+
+        if user is None:
+            app.logger.error("Demo student account not found")
+            return "Demonstration user is not configured.", 503
+
+        # Transaction commits before confirmation.
+        with db:
+            cursor = db.execute(
+                """
+                INSERT INTO tickets (
+                    user_id,
+                    original_description,
+                    suggested_category,
+                    status,
+                    created_at
+                )
+                VALUES (?, ?, ?, 'OPEN', CURRENT_TIMESTAMP)
+                """,
+                (
+                    user["user_id"],
+                    description,
+                    category
+                )
+            )
+
+            ticket_id = cursor.lastrowid
+
+        # Verify the saved record can be read back.
+        saved = db.execute(
+            """
+            SELECT
+                ticket_id,
+                user_id,
+                original_description,
+                suggested_category,
+                status,
+                created_at
+            FROM tickets
+            WHERE ticket_id = ?
+            """,
+            (ticket_id,)
+        ).fetchone()
+
+        if saved is None:
+            app.logger.error(
+                "Ticket %s could not be read after commit",
+                ticket_id
+            )
+            return (
+                "Ticket storage completed, but confirmation "
+                "is unavailable. Contact IT support."
+            ), 500
+
+    except (sqlite3.Error, RuntimeError):
+        app.logger.exception("Ticket storage failed")
+        return (
+            "Unable to save your ticket. "
+            "Please try again later."
+        ), 503
+
+    # Confirmation is returned only after successful storage.
     return render_template(
         "ticket_confirmation.html",
-        description=description,
-        ticket_id="DEMO-001",
-        status="OPEN"
-    )
+        ticket_id=saved["ticket_id"],
+        description=saved["original_description"],
+        category=saved["suggested_category"],
+        status=saved["status"],
+        created_at=saved["created_at"]
+    ), 201
 
 
 @app.get("/resolved")
 def resolved():
     return render_template("issue_resolved.html")
+
+
+if __name__ == "__main__":
+    app.run(debug=True)

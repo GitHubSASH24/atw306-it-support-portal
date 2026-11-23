@@ -4,61 +4,171 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Support Suggestions</title>
+
+    <title>
+        Troubleshooting Suggestions | Student Support Portal
+    </title>
+
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
 <body>
+
+    <!-- HEADER -->
     <header>
         <h1>Student Support Portal</h1>
+
         <nav>
-            <a href="/">Submit Request</a>
-            <a href="#">My Tickets</a>
+            <a href="{{ url_for('home') }}">
+                Submit Request
+            </a>
+
+            <span class="nav-placeholder" title="Coming Soon">
+                My Tickets (Coming Soon)
+            </span>
         </nav>
     </header>
 
+    <!-- MAIN CONTENT -->
     <main id="support-suggestions">
-        <h2>AI Support Suggestions</h2>
 
+        <h2>Suggested Troubleshooting Solution</h2>
 
-        <section>
-            <h3>Your Issue</h3>
-            <p id="original-description">
-                {{ description if description else "No issue description provided." }}
+        <!-- ISSUE DETAILS -->
+        <section class="issue-details">
+
+            <h3>Your IT Issue</h3>
+
+            <p>
+                <strong>Description:</strong>
+                {{ description }}
             </p>
+
+            <p>
+                <strong>Suggested Category:</strong>
+                <span class="category-label">
+                    {{ category }}
+                </span>
+            </p>
+
         </section>
 
+        <!-- TROUBLESHOOTING GUIDANCE -->
+        <section class="troubleshooting-guidance">
 
 
-        <section>
-            <h3>AI Suggested Category</h3>
-            <p>{{ category | default("Not available (Demo)") }}</p>
+            <h3>
+                {% if is_general_guidance %}
+                General Troubleshooting Advice
+                {% else %}
+                Recommended Troubleshooting Steps
+                {% endif %}
+
+                <span class="step-indicator">
+                    Step 2 of 4 · Current step
+                </span>
+            </h3>
+
+
+            <div class="guidance-box">
+                <p>{{ guidance }}</p>
+            </div>
+
         </section>
 
+        <!-- ACTIONS -->
+        <section class="support-actions">
 
+            <h3>
+                Has Your Issue Been Resolved?
+                <span class="step-indicator">
+                    Step 3 of 4 · Current step
+                </span>
+            </h3>
 
-        <section>
-            <h3>Troubleshooting Guidance</h3>
-            <p>{{ guidance | default("Not available (Demo)") }}</p>
+            <div class="suggestion-actions">
+
+                <!-- ISSUE RESOLVED -->
+                <a href="{{ url_for('resolved') }}" class="button resolved-button">
+                    Yes, My Issue Is Resolved
+                </a>
+
+                <!-- ESCALATION -->
+                <form action="{{ url_for('escalate') }}" method="POST" id="escalation-form">
+
+                    <!-- Original description retained -->
+                    <input type="hidden" name="description_json" value='{{ description|tojson }}'>
+
+                    <button type="submit" id="escalate-button">
+                        No, Escalate to IT Support
+                    </button>
+
+                </form>
+
+            </div>
+
         </section>
 
+        <!-- TICKET INFORMATION -->
+        <section class="ticket-information">
 
+            <h3>What Happens When You Escalate?</h3>
 
+            <ol>
+                <li>
+                    Your request is sent to
+                    the IT Support team.
+                </li>
 
+                <li>
+                    You receive a ticket ID
+                    to track your request.
+                </li>
 
-        <div class="suggestion-actions">
-            <form action="{{ url_for('resolved') }}" method="GET">
-                <button type="submit">Issue Resolved</button>
-            </form>
+                <li>
+                    The IT Support team reviews
+                    your issue.
+                </li>
+            </ol>
 
-            <form action="{{ url_for('escalate') }}" method="POST">
-                <input type="hidden" name="description" value="{{ description }}">
-                <button type="submit">Request Further Assistance</button>
-            </form>
+        </section>
+
+        <!-- BACK LINK -->
+        <div class="back-action">
+            <a href="{{ url_for('home') }}" class="button secondary-button">
+                Submit a Different Request
+            </a>
         </div>
 
-
     </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>
+            &copy; 2026 Student Support Portal.
+            AI-Assisted IT Support Request System.
+        </p>
+    </footer>
+
+    <!-- Prevent accidental double submission -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const form = document.getElementById("escalation-form");
+            const button = document.getElementById("escalate-button");
+
+            if (form && button) {
+                form.addEventListener("submit", function () {
+
+                    button.disabled = true;
+                    button.textContent = "Creating Support Ticket...";
+
+                });
+            }
+
+        });
+    </script>
+
 </body>
 
 </html>
