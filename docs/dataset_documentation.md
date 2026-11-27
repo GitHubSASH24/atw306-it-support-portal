@@ -42,6 +42,12 @@ Entries are assigned according to their primary association with a particular ty
 
 Some terms may appear in multiple contexts. Classification should consider the overall request description rather than relying on a single keyword when ambiguity exists.
 
+The following category boundaries were clarified during the Sprint 3.4 review:
+
+- **Network authentication:** NETWORK for connectivity problems; ACCOUNT for issues involving credentials or account access.
+- **Microphone permission:** AUDIO for application or device-level microphone permissions; ACCOUNT for account-level access permissions.
+- **Repeated application activation:** SOFTWARE for application licensing and activation issues, including held-out test request 18.
+
 ## 3. Dataset Structure
 
 ### Training Dataset
@@ -57,6 +63,21 @@ The CSV contains three attributes:
 - `category`: The corresponding classification label.
 
 Each category contains 20 entries.
+
+### Trainer-Compatible Training Dataset
+
+**File:** `training_formatted.csv`
+
+A trainer-compatible copy of the original training dataset has been prepared for the existing machine learning training script.
+
+The CSV contains two attributes:
+
+- `description`: The original word or phrase mapped from the `keyword` attribute.
+- `category`: The corresponding classification label.
+
+The formatted dataset retains all 80 training entries and their original category labels. The `id` attribute is excluded to meet the trainer's required CSV format.
+
+The original `training_keywords.csv` is retained for reference and traceability. No held-out test entries are included in the formatted training dataset.
 
 ### Held-out Test Dataset
 
@@ -118,3 +139,22 @@ The review will confirm:
 - Documentation of review findings and corrections.
 
 The final dataset versions will be confirmed before classifier accuracy evaluation.
+
+### Sprint 3.4 Review Findings
+
+**Review Date:** 28 November 2026
+
+The initial dataset review confirmed the following:
+
+- 80 labelled training entries, with 20 entries per category.
+- 40 held-out test requests, with 10 requests per category.
+- Category labels appear consistent with the category definitions.
+- No duplicate IDs, blank descriptions, or normalised exact duplicates were identified.
+- Category boundaries for network authentication, microphone permissions, and repeated application activation were clarified.
+- A trainer-compatible CSV copy is required by the existing machine learning training script.
+
+The clarified category boundaries are documented in Section 2.
+
+No classifier training, tuning, or accuracy evaluation was performed as part of this review.
+
+Final reviewer confirmation remains pending.
