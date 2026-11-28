@@ -1,0 +1,41 @@
+﻿description,category
+The visualization tool fails to render a chart,SOFTWARE
+I was signed out and the campus identity service will not let me back in,ACCOUNT
+The recovery process cannot confirm that I own this profile,ACCOUNT
+My file editor loses unsaved changes after a system patch,SOFTWARE
+The conferencing tool selects the monitor instead of my headset for playback,AUDIO
+The security challenge rejects the code from my hardware token,ACCOUNT
+I cannot route traffic through the remote access tunnel,NETWORK
+The input meter never moves when I speak into the lapel mic,AUDIO
+Sound becomes choppy after I pair my wireless earbuds,AUDIO
+The course planning tool opens with an empty interface,SOFTWARE
+The recording captures loud hiss instead of speech,AUDIO
+The installer cannot verify the package signature,SOFTWARE
+The wireless access point refuses to assign an address to my tablet,NETWORK
+The data analysis package hangs while processing a large dataset,SOFTWARE
+Packets are being dropped on the connection to the university server,NETWORK
+The desk speakers make a popping noise whenever playback starts,AUDIO
+People on the webinar say my voice sounds robotic,AUDIO
+The confirmation link for my new user profile has already expired,ACCOUNT
+The grading program produces an exception when exporting results,SOFTWARE
+My passkey fails whenever I try to authenticate,ACCOUNT
+I am trapped in a verification loop when entering the student dashboard,ACCOUNT
+A compatibility warning prevents the application from starting,SOFTWARE
+The left channel is silent on my wired earphones,AUDIO
+The presentation video is visible but the narration is silent,AUDIO
+The residence hall switch port has no link light,NETWORK
+Campus name resolution fails for internal resources,NETWORK
+I hear my own voice twice through the classroom sound system,AUDIO
+My university profile was deactivated before the semester ended,ACCOUNT
+The campus desktop client crashes when switching workspaces,SOFTWARE
+My device connects to the access point but cannot reach external sites,NETWORK
+The connection to the virtual lab times out repeatedly,NETWORK
+The dormitory connection has severe latency at night,NETWORK
+The secure tunnel disconnects whenever I change networks,NETWORK
+The annotation tool exits whenever I load a scanned worksheet,SOFTWARE
+The lecture room amplifier emits a continuous hum,AUDIO
+My tablet cannot discover the university wireless service,NETWORK
+The sign-on service says I need an administrator to restore access,ACCOUNT
+My temporary enrollment credentials are no longer valid,ACCOUNT
+The identity provider says my access has been revoked,ACCOUNT
+A plugin causes the research editor to become unresponsive,SOFTWARE
