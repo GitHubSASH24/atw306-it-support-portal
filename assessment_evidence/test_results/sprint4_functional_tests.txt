@@ -1,0 +1,12 @@
+test_01_missing_guide_fallback (test_sprint4_guidance.Sprint4Tests.test_01_missing_guide_fallback) ... ok
+test_02_stored_guide_display (test_sprint4_guidance.Sprint4Tests.test_02_stored_guide_display) ... ok
+test_03_original_description_preserved (test_sprint4_guidance.Sprint4Tests.test_03_original_description_preserved) ... ok
+test_04_resolved_workflow (test_sprint4_guidance.Sprint4Tests.test_04_resolved_workflow) ... ok
+test_05_escalation_workflow (test_sprint4_guidance.Sprint4Tests.test_05_escalation_workflow) ... ok
+test_06_database_persistence (test_sprint4_guidance.Sprint4Tests.test_06_database_persistence) ... ok
+test_07_database_failure_handling (test_sprint4_guidance.Sprint4Tests.test_07_database_failure_handling) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.547s
+
+OK

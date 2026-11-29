@@ -1,0 +1,201 @@
+﻿description,category
+The speaker output is distorted during playback,AUDIO
+My microphone is disabled in the meeting application,AUDIO
+The speakers are much quieter than usual,AUDIO
+My microphone volume drops automatically,AUDIO
+The audio output is muted even when volume is high,AUDIO
+The program toolbar disappears after the latest patch,SOFTWARE
+The internet is unavailable on all devices in the study room,NETWORK
+I cannot export a file from the reporting program,SOFTWARE
+The headset mute button seems stuck on,AUDIO
+My computer cannot detect the ethernet adapter,NETWORK
+The VPN connects but internal sites remain unreachable,NETWORK
+The sign-in page says my account is disabled,ACCOUNT
+The desktop client repeatedly requests an upgrade,SOFTWARE
+My headset keeps disconnecting from the audio device,AUDIO
+I cannot reach any websites from the computer lab,NETWORK
+The headset produces feedback during calls,AUDIO
+The campus Wi-Fi keeps asking me to reconnect,NETWORK
+The desktop application reports a missing DLL file,SOFTWARE
+My headset volume is too low during meetings,AUDIO
+I cannot sign in to the learning management system,ACCOUNT
+The microphone picks up a constant buzzing sound,AUDIO
+I cannot access the campus intranet from home,NETWORK
+The VPN tunnel disconnects after a minute,NETWORK
+The guest wireless network refuses my device,NETWORK
+The verification SMS is not reaching my phone,ACCOUNT
+I forgot the password for my student portal,ACCOUNT
+The lecture recording has no sound,AUDIO
+The application reports that a required component is missing,SOFTWARE
+My multifactor authentication prompt keeps timing out,ACCOUNT
+The wireless authentication completes but traffic will not pass,NETWORK
+I cannot select my USB headset as an input device,AUDIO
+My course portal account asks for an administrator unlock,ACCOUNT
+The student portal rejects my newly created password,ACCOUNT
+The campus network has high latency during lectures,NETWORK
+The network connection drops when I start a video call,NETWORK
+The app produces an error when printing to PDF,SOFTWARE
+My spreadsheet formulas stop calculating after an update,SOFTWARE
+The recording software captures silence instead of my voice,AUDIO
+The one-time passcode has expired,ACCOUNT
+The browser reports a proxy connection failure,NETWORK
+The router light indicates no external connection,NETWORK
+The Bluetooth speaker is paired but plays no sound,AUDIO
+My headset works for music but not for conference calls,AUDIO
+The sound only plays through one earbud,AUDIO
+My university account is locked after failed sign-in attempts,ACCOUNT
+My audio driver reports no output device,AUDIO
+The wireless earbuds will not play any audio,AUDIO
+The learning application will not launch on my laptop,SOFTWARE
+My ethernet cable shows no network access,NETWORK
+My staff credentials no longer work on the intranet,ACCOUNT
+The software reports an unsupported file format,SOFTWARE
+My account settings cannot be saved after verification,ACCOUNT
+The operating system update fails to complete,SOFTWARE
+The wireless signal is very weak in my classroom,NETWORK
+The app displays a license activation error,SOFTWARE
+My faculty login redirects me back to the sign-in page,ACCOUNT
+The Wi-Fi network does not appear in the available list,NETWORK
+I am unable to join the secure student wireless network,NETWORK
+I cannot connect to the wired network in my dorm,NETWORK
+The software update remains stuck at zero percent,SOFTWARE
+I cannot hear notification sounds on my laptop,AUDIO
+My online class keeps buffering because the connection is slow,NETWORK
+I cannot save changes in the document editor,SOFTWARE
+I cannot install the required statistics program,SOFTWARE
+I cannot update the installed database client,SOFTWARE
+The speaker output switches devices unexpectedly,AUDIO
+My laptop does not detect the external microphone,AUDIO
+The reset password form says my account cannot be found,ACCOUNT
+I cannot complete the two-step verification process,ACCOUNT
+The video editing program stops responding,SOFTWARE
+My university email account requires identity confirmation,ACCOUNT
+The system says my user profile does not exist,ACCOUNT
+My login attempt is refused despite the correct password,ACCOUNT
+I cannot open a presentation created on another computer,SOFTWARE
+The audio playback speed sounds distorted,AUDIO
+The voice recording sounds muffled and unclear,AUDIO
+I cannot retrieve my forgotten username,ACCOUNT
+The VPN client reports a handshake timeout,NETWORK
+My browser extension fails to install,SOFTWARE
+The hotspot connection drops whenever I move rooms,NETWORK
+My programming IDE is stuck indexing the project,SOFTWARE
+The note-taking application duplicates saved pages,SOFTWARE
+My login works on one service but not the library portal,ACCOUNT
+My project management program fails to load projects,SOFTWARE
+I cannot uninstall an outdated application,SOFTWARE
+The lecture hall microphone is not transmitting sound,AUDIO
+My laptop says connected but has no internet,NETWORK
+My presentation software cannot open its files,SOFTWARE
+The computer speakers stopped working after restart,AUDIO
+The conference app cannot access my microphone,AUDIO
+The network adapter shows limited connectivity,NETWORK
+The external speakers are detected but remain silent,AUDIO
+The speakers produce a crackling noise,AUDIO
+The course registration app displays a server-side error,SOFTWARE
+I need help resetting my campus account password,ACCOUNT
+The campus printing program does not start,SOFTWARE
+The authentication code is not appearing in my app,ACCOUNT
+The headset microphone is not available in device settings,AUDIO
+I cannot hear sound through my headphones,AUDIO
+The password reset email never arrived,ACCOUNT
+The simulation tool exits without an error message,SOFTWARE
+The network printer is unreachable from my workstation,NETWORK
+My single sign-on session ends immediately,ACCOUNT
+My USB microphone makes intermittent popping noises,AUDIO
+I cannot log out of a shared campus computer session,ACCOUNT
+The browser crashes when I upload an assignment,SOFTWARE
+I hear an echo whenever I speak on a call,AUDIO
+My recovery phone number is outdated,ACCOUNT
+The spreadsheet application freezes while saving,SOFTWARE
+My access token is reported as expired,ACCOUNT
+My coding editor crashes during startup,SOFTWARE
+The secure network rejects my device certificate,NETWORK
+I am unable to enroll in multifactor authentication,ACCOUNT
+The application fails to sync its local data,SOFTWARE
+The wireless adapter repeatedly turns itself off,NETWORK
+The graphics editor crashes when opening large images,SOFTWARE
+My password expired and I cannot set a new one,ACCOUNT
+My computer receives a duplicate IP address warning,NETWORK
+The identity verification step fails every time,ACCOUNT
+The wireless connection fails after waking my laptop,NETWORK
+My PDF reader displays a blank page,SOFTWARE
+The analytics program cannot import a workbook,SOFTWARE
+The system plays sound from the wrong speakers,AUDIO
+The software activation wizard will not finish,SOFTWARE
+My campus account is blocked due to unusual activity,ACCOUNT
+My remote desktop session disconnects due to network errors,NETWORK
+I am unable to unlock my university profile,ACCOUNT
+My student username is not recognised,ACCOUNT
+My voice is not audible to other participants,AUDIO
+I cannot activate my newly issued student account,ACCOUNT
+My desktop reports that the network gateway is unavailable,NETWORK
+I cannot adjust the speaker volume with keyboard controls,AUDIO
+My student identity is linked to the wrong profile,ACCOUNT
+The microphone stops capturing speech halfway through meetings,AUDIO
+My browser reports that the server cannot be reached,NETWORK
+The ethernet port in my room is not active,NETWORK
+The sound output disappears when I connect a monitor,AUDIO
+My laptop produces static from the built-in speakers,AUDIO
+My login credentials are being rejected,ACCOUNT
+The library database client will not open,SOFTWARE
+I receive an installation error for the design software,SOFTWARE
+The built-in microphone produces no input level,AUDIO
+The internet disconnects every few minutes in the library,NETWORK
+The application hangs when generating a report,SOFTWARE
+My security questions are not being accepted,ACCOUNT
+I am being prompted to reauthenticate every few minutes,ACCOUNT
+The program freezes when importing a CSV file,SOFTWARE
+The software installer says insufficient permissions,SOFTWARE
+The timetable application shows a loading error,SOFTWARE
+My Bluetooth headphones keep cutting out,AUDIO
+I cannot ping the campus gateway,NETWORK
+The wireless access point appears to be offline,NETWORK
+I cannot hear the instructor in a video conference,AUDIO
+My laptop cannot connect to campus Wi-Fi,NETWORK
+The campus router keeps dropping my connection,NETWORK
+I cannot establish a connection to the remote lab,NETWORK
+My calendar desktop app does not display events,SOFTWARE
+The internet works on my phone but not my laptop,NETWORK
+The university VPN connection fails to establish,NETWORK
+The browser says DNS lookup failed,NETWORK
+The text editor displays corrupted characters,SOFTWARE
+My account recovery link is invalid,ACCOUNT
+My microphone is not working during online lectures,AUDIO
+I cannot resolve the university domain name,NETWORK
+Microsoft Word closes unexpectedly when I edit a report,SOFTWARE
+The document editor shows an unexpected exception,SOFTWARE
+I cannot access shared drives over the local network,NETWORK
+The connection times out when I access a remote server,NETWORK
+I receive an invalid credentials message on login,ACCOUNT
+The audio balance is shifted entirely to the left,AUDIO
+The portal asks me to verify my identity repeatedly,ACCOUNT
+My account was suspended unexpectedly,ACCOUNT
+The file conversion utility stops midway through processing,SOFTWARE
+The headphone jack does not recognise plugged-in headphones,AUDIO
+The campus firewall seems to block a required website,NETWORK
+The campus exam browser closes on startup,SOFTWARE
+The installed package is incompatible with my operating system,SOFTWARE
+I cannot update my account recovery email,ACCOUNT
+The audio keeps stuttering during recorded lessons,AUDIO
+I am unable to change the password on my university account,ACCOUNT
+The application window becomes unresponsive after login,SOFTWARE
+The sound card is missing from the device list,AUDIO
+My device cannot obtain an IP address,NETWORK
+I need permission to access my course account,ACCOUNT
+My student account shows an access denied message,ACCOUNT
+The classroom sound system makes a high-pitched squeal,AUDIO
+I changed phones and lost access to my authenticator,ACCOUNT
+I am unable to verify my backup authentication method,ACCOUNT
+The headphone audio has a noticeable delay,AUDIO
+The document viewer shows a rendering failure,SOFTWARE
+The application installer rolls back all changes,SOFTWARE
+My device cannot renew its DHCP lease,NETWORK
+I cannot register a new authentication device,ACCOUNT
+The internet connection is unstable in the lecture hall,NETWORK
+My security key is not accepted during sign-in,ACCOUNT
+The password change page returns an error,ACCOUNT
+My download speed is unusually slow on campus,NETWORK
+The classroom projector has no audio output,AUDIO
+The network link speed is unexpectedly low,NETWORK
+The system microphone is too sensitive to background noise,AUDIO
