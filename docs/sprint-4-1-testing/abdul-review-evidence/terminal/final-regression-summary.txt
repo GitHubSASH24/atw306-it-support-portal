@@ -1,0 +1,23 @@
+USER-SUPPLIED TERMINAL RESULTS — TRANSCRIBED SUMMARY
+Date: 30 November 2026
+Command: .\.venv\Scripts\python.exe -m unittest discover -s tests -v
+
+PASS test_failed_prediction_falls_back_to_keywords
+PASS test_keyword_rules_and_missing_model_fallback
+PASS test_training_to_ticket_through_josephs_forms
+PASS test_general_and_saved_guidance_are_labelled
+PASS test_01_missing_guide_fallback
+PASS test_02_stored_guide_display
+PASS test_03_original_description_preserved
+PASS test_04_resolved_workflow
+PASS test_05_escalation_workflow
+PASS test_06_database_persistence
+PASS test_07_database_failure_handling
+
+Final terminal footer:
+Ran 11 tests in 0.787s
+OK
+
+The training integration test used a temporary 8-row fixture (2 per category), not the project's full training dataset. scikit-learn reported 1.8.0.
+A NumPy/joblib array-shape deprecation warning appeared; it did not fail the tests.
+This summary is transcribed from chat, not an original terminal log file.

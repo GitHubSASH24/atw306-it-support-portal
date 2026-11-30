@@ -51,6 +51,8 @@ with sqlite3.connect(DB_PATH) as conn:
                 SELECT guide_id
                 FROM knowledge_guides
                 WHERE category = ?
+                ORDER BY guide_id
+                LIMIT 1
                 """,
                 (guide["category"],)
             ).fetchone()

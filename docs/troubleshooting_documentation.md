@@ -93,20 +93,33 @@ https://support.microsoft.com/en-au/windows/hardware/audio/fix-app-audio-not-wor
 - University-specific policies, VPN requirements and access permissions may require further confirmation.
 - The effectiveness of the guides depends partly on the accuracy of the suggested classification.
 - Unresolved issues may require further assistance from IT support.
+- Source references support the general troubleshooting approach; they do not directly substantiate every adapted instruction. Storage, licensing and university-specific advice are supplementary team guidance.
+- University VPN requirements and service-outage information must be checked against the institution’s official IT guidance.
 
 ## 6. Review and Approval
 
 | Category | Reviewer | Status | Approval Date |
 |---|---|---|---|
-| ACCOUNT | Abdul | Pending Review | N/A |
-| SOFTWARE | Abdul | Pending Review | N/A |
-| NETWORK | Abdul | Pending Review | N/A |
-| AUDIO | Abdul | Pending Review | N/A |
+| ACCOUNT | Abdul Subhaan Hashmi Syed | Approved for prototype use | 30 November 2026 |
+| SOFTWARE | Abdul Subhaan Hashmi Syed | Approved for prototype use | 30 November 2026 |
+| NETWORK | Abdul Subhaan Hashmi Syed | Approved for prototype use | 30 November 2026 |
+| AUDIO | Abdul Subhaan Hashmi Syed | Approved for prototype use | 30 November 2026 |
 
 ### Reviewer Feedback
 
-Pending review.
+Review conducted by Abdul Subhaan Hashmi Syed with AI-Assistance.
+
+The integrated build passed all 11 automated tests. Browser checks confirmed matching guide content for ACCOUNT, SOFTWARE, NETWORK and AUDIO, including numbered steps and source references. Resolution and escalation were exercised, and escalated ticket details were verified in the database after stopping the application.
+
+Repeated database initialisation retained one guide per category. Updating the SOFTWARE source reference preserved its existing guide ID.
+
+The listed sources broadly support the general troubleshooting approach. Supplementary advice and university-specific assumptions are identified in the limitations.
+
+Multiple-guide importer behaviour was verified successfully using a temporary database. The importer updates the lowest-ID guide in each category and preserves additional guides unchanged.
 
 ### Corrections and Updates
 
-To be recorded following reviewer feedback.
+- Preserved main’s guide-title, source-reference and general-advice display during integration.
+- Removed leading whitespace from the SOFTWARE source reference.
+- Made guide updates deterministic using ORDER BY guide_id LIMIT 1, matching the portal’s retrieval order.
+- Verified in a temporary database that the lowest-ID guide updates from CSV, additional guides remain unchanged, and repeated initialisation creates no duplicates.
