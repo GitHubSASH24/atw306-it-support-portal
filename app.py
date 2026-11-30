@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 import sqlite3
 
-from flask import Flask, g, render_template, request, redirect, session, url_for
+from flask import Flask, abort, g, render_template, request, redirect, session, url_for
 
 from classifier import build_classifier
 
@@ -114,6 +114,19 @@ def home():
         if user and user['role'] == 'IT_SUPPORT':
             return redirect(url_for('staff.tickets'))
     return render_template('sign_in_choice.html')
+
+
+@app.get('/choose-account')
+def choose_account():
+    # A navigation choice never grants a role or changes the signed-in identity.
+    destinations = {
+        url_for('students.login'): 'students.login',
+        url_for('staff.login'): 'staff.login',
+    }
+    destination = destinations.get(request.args.get('account'))
+    if destination is None:
+        abort(400, description='Choose a student or staff account to continue.')
+    return redirect(url_for(destination))
 
 
 @app.get('/requests')

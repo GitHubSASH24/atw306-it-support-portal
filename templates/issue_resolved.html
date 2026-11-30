@@ -6,12 +6,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Issue Resolved</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+{% include 'theme_assets.html' %}
 </head>
 
 <body>
     <header>
         <h1>Student Support Portal</h1>
         {% include 'student_nav.html' %}
+    {% include 'theme_toggle.html' %}
     </header>
 
     <main id="issue-resolved">

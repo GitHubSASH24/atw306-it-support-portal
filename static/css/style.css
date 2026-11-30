@@ -670,3 +670,10 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .staff-workspace td:last-child {
     min-width: 120px;
 }
+
+@media screen {
+    html .auth-page a.auth-back,
+    html .auth-page a.auth-back:visited {
+        color: var(--ink);
+    }
+}
