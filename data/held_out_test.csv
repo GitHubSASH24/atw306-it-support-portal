@@ -1,0 +1,41 @@
+﻿id,text,category
+1,I forgot my university account password and cannot log in to the student portal.,ACCOUNT
+2,My student account has been locked after several failed login attempts.,ACCOUNT
+3,I am not receiving the verification code needed to access my account.,ACCOUNT
+4,The university portal says my credentials are incorrect even though I entered them carefully.,ACCOUNT
+5,I changed my password yesterday but the system still rejects it.,ACCOUNT
+6,I cannot complete the multi-factor authentication process on my new phone.,ACCOUNT
+7,My student account appears to have been suspended without any explanation.,ACCOUNT
+8,I need help recovering access to my university email account.,ACCOUNT
+9,The system says I do not have permission to view my student records.,ACCOUNT
+10,I can sign in to my account but cannot access a service assigned to my student role.,ACCOUNT
+11,Microsoft Word closes unexpectedly whenever I try to save a document.,SOFTWARE
+12,I cannot install the required application for my university course.,SOFTWARE
+13,The software freezes every time I open a particular project file.,SOFTWARE
+14,An application stopped working after I installed its latest update.,SOFTWARE
+15,My computer shows an error message when I try to launch the program.,SOFTWARE
+16,I need help removing an application that will not uninstall normally.,SOFTWARE
+17,The software required for my assignment is not compatible with my operating system.,SOFTWARE
+18,My university-licensed application keeps asking me to activate it again.,SOFTWARE
+19,The program opens but several important features are missing or disabled.,SOFTWARE
+20,I cannot open a document because the application says the file format is unsupported.,SOFTWARE
+21,My laptop connects to campus Wi-Fi but websites will not load.,NETWORK
+22,The university internet connection keeps dropping during online classes.,NETWORK
+23,I cannot connect to the campus wireless network from my phone.,NETWORK
+24,My VPN disconnects every few minutes when I access university resources from home.,NETWORK
+25,The internet is extremely slow in the library even though the signal looks strong.,NETWORK
+26,My computer says there is a DNS problem whenever I open a website.,NETWORK
+27,I can access websites on my phone but not on my laptop using the same Wi-Fi.,NETWORK
+28,The wired network connection in my study room is not working.,NETWORK
+29,Online meetings keep disconnecting because my network connection is unstable.,NETWORK
+30,My laptop shows that it is connected to the network but has no internet access.,NETWORK
+31,Other students cannot hear me when I speak during an online tutorial.,AUDIO
+32,My headphones are connected but I cannot hear the lecturer's voice.,AUDIO
+33,The microphone works in one application but not during video meetings.,AUDIO
+34,There is a constant buzzing noise coming from my laptop speakers.,AUDIO
+35,My headset produces an echo whenever I join an online class.,AUDIO
+36,The sound is very quiet even when the volume is set to maximum.,AUDIO
+37,My computer does not recognise the external microphone I plugged in.,AUDIO
+38,Audio plays through the laptop speakers instead of my connected headphones.,AUDIO
+39,The sound becomes distorted whenever I play a recorded lecture.,AUDIO
+40,My voice is delayed compared with the video during online presentations.,AUDIO

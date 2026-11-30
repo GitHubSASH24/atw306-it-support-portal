@@ -1,0 +1,12 @@
+USER-SUPPLIED TERMINAL RESULTS — FINAL CLEAN RERUN
+Command: .\.venv\Scripts\python.exe check_guide_import.py
+
+PASS: Lowest-ID guide updated from CSV.
+PASS: Additional guide preserved unchanged.
+PASS: Repeated initialisation created no duplicates.
+Working project database was not used.
+
+Method: copy init_db.py, schema.sql and guide CSV into a temporary directory; initialise; replace primary ACCOUNT steps with test content; insert an additional ACCOUNT guide; initialise twice; verify primary restored from CSV, extra unchanged, and total five records.
+
+The initial helper version left SQLite connections open and produced WinError 32 during cleanup after its assertions passed. Both connection blocks were changed to use contextlib.closing alongside the transaction context. The user supplied the clean final output above.
+The corrected helper source should be committed from the user's local project; it is not included here because no current edited copy was uploaded.
