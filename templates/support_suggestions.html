@@ -18,15 +18,7 @@
     <header>
         <h1>Student Support Portal</h1>
 
-        <nav>
-            <a href="{{ url_for('home') }}">
-                Submit Request
-            </a>
-
-            <span class="nav-placeholder" title="Coming Soon">
-                My Tickets (Coming Soon)
-            </span>
-        </nav>
+        {% include 'student_nav.html' %}
     </header>
 
     <!-- MAIN CONTENT -->
@@ -116,6 +108,7 @@
 
                 <!-- ESCALATION -->
                 <form action="{{ url_for('escalate') }}" method="POST" id="escalation-form">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
                     <!-- Original description retained -->
                     <input type="hidden" name="description_json" value='{{ description|tojson }}'>
@@ -156,7 +149,7 @@
 
         <!-- BACK LINK -->
         <div class="back-action">
-            <a href="{{ url_for('home') }}" class="button secondary-button">
+            <a href="{{ url_for('request_form') }}" class="button secondary-button">
                 Submit a Different Request
             </a>
         </div>

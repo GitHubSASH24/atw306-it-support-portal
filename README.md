@@ -68,3 +68,8 @@ My Tickets is labelled Coming Soon. Authentication and staff ticket management a
 not implemented in this combined copy.
 
 See docs/merge-verification.md for validation and environment details.
+
+
+## Student and staff sign-in extension
+
+See [setup and integration notes](docs/student-staff-login/SETUP.md) for the new sign-in flow, demonstration accounts, personal tickets and the handover to Sprint 4.2. Existing unauthenticated request clients must now sign in and supply CSRF tokens.

@@ -1,4 +1,4 @@
-﻿import json
+import json
 import sqlite3
 from contextlib import closing
 from pathlib import Path
@@ -8,6 +8,7 @@ from unittest.mock import patch
 from html.parser import HTMLParser
 
 import app as portal
+from auth_fixtures import student_client
 
 
 class EscalationForm(HTMLParser):
@@ -60,7 +61,7 @@ class Sprint4Tests(TestCase):
         self.classifier_patch.start()
         self.addCleanup(self.classifier_patch.stop)
 
-        self.client = portal.app.test_client()
+        self.client = student_client(portal)
 
         self.description = (
             "My laptop cannot connect to Wi-Fi.\r\n"
@@ -242,7 +243,7 @@ class Sprint4Tests(TestCase):
             (self.description, "NETWORK", "OPEN")
         )
 
-        new_client = portal.app.test_client()
+        new_client = student_client(portal)
 
         response = new_client.post(
             "/suggestions",

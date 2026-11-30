@@ -1,3 +1,1 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Staff Support Portal</title><link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head>
-<body><header><h1>Staff Support Portal</h1><nav><a href="{{ url_for('home') }}">Student portal</a></nav></header><main>{% block content %}{% endblock %}</main></body></html>
+{% extends 'portal_base.html' %}{% block navigation %}<nav><a href="{{ url_for('staff.tickets') }}">Support Tickets</a><a href="{{ url_for('home') }}">Portal home</a></nav>{% endblock %}{% block content %}{% endblock %}

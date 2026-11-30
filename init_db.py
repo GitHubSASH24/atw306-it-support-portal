@@ -21,6 +21,7 @@ with sqlite3.connect(DB_PATH) as conn:
 
     demo_users = [
         ("Demo Student", "student@example.com", "STUDENT"),
+        ("Second Demo Student", "student2@example.com", "STUDENT"),
         ("Demo Staff", "staff@example.com", "STAFF"),
         ("Demo IT Support", "support@example.com", "IT_SUPPORT")
     ]

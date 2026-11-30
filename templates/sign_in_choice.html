@@ -1,0 +1,9 @@
+{% extends 'portal_base.html' %}
+{% block title %}Sign in | IT Support Portal{% endblock %}
+{% block content %}<div class="portal-intro"><p class="eyebrow">WELCOME TO YOUR SUPPORT PORTAL</p>
+<h2>How can we help?</h2><p>Choose your sign-in to get started.</p></div>
+<div class="sign-in-options"><section class="sign-in-card"><h3>Student</h3>
+<p>Get troubleshooting guidance, submit a support request and track your tickets.</p>
+<a class="button" href="{{ url_for('students.login') }}">Student sign-in</a></section>
+<section class="sign-in-card"><h3>Staff</h3><p>Review requests and manage tickets as an authorised IT support team member.</p>
+<a class="button" href="{{ url_for('staff.login') }}">Staff sign-in</a></section></div>{% endblock %}

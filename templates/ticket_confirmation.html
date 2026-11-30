@@ -18,15 +18,7 @@
     <header>
         <h1>Student Support Portal</h1>
 
-        <nav>
-            <a href="{{ url_for('home') }}">
-                Submit Request
-            </a>
-
-            <span class="nav-placeholder" title="Coming Soon">
-                My Tickets (Coming Soon)
-            </span>
-        </nav>
+        {% include 'student_nav.html' %}
     </header>
 
     <!-- MAIN CONTENT -->
@@ -119,7 +111,7 @@
         <!-- ACTION BUTTONS -->
         <section class="confirmation-actions">
 
-            <a href="{{ url_for('home') }}" class="button confirmation-secondary-button">
+            <a href="{{ url_for('request_form') }}" class="button confirmation-secondary-button">
                 Submit Another Request
             </a>
 

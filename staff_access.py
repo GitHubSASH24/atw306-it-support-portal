@@ -44,7 +44,7 @@ def csrf_token():
     return session['csrf_token']
 
 
-@staff.context_processor
+@staff.app_context_processor
 def template_helpers():
     return {'csrf_token': csrf_token}
 
@@ -63,7 +63,7 @@ def support_required(view):
     @functools.wraps(view)
     def protected(*args, **kwargs):
         identity = session.get('user_id')
-        if not isinstance(identity, int):
+        if type(identity) is not int:
             if request.method == 'GET':
                 return redirect(url_for('staff.login'))
             abort(401)
