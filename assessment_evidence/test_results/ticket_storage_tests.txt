@@ -1,0 +1,35 @@
+test_01_demo_user_exists (test_ticket_storage.TicketStorageTests.test_01_demo_user_exists)
+Verify the server-controlled student exists. ... ok
+test_02_empty_description_rejected (test_ticket_storage.TicketStorageTests.test_02_empty_description_rejected)
+Reject whitespace-only descriptions. ... ok
+test_03_no_ticket_without_escalation (test_ticket_storage.TicketStorageTests.test_03_no_ticket_without_escalation)
+Viewing suggestions must not create a ticket. ... ok
+test_04_ticket_saved_correctly (test_ticket_storage.TicketStorageTests.test_04_ticket_saved_correctly)
+Verify ticket storage and server identity. ... ok
+test_05_database_failure_handled (test_ticket_storage.TicketStorageTests.test_05_database_failure_handled)
+Simulate database unavailability. ... [2026-11-24 19:04:32,535] ERROR in app: Ticket storage failed
+Traceback (most recent call last):
+  File "C:\Users\josep\Downloads\atw306-it-support-portal-integration-combined-working-copy\atw306-it-support-portal-integration-combined-working-copy\app.py", line 143, in escalate
+    db = get_db()
+  File "C:\Users\josep\Downloads\atw306-it-support-portal-integration-combined-working-copy\atw306-it-support-portal-integration-combined-working-copy\app.py", line 28, in get_db
+    raise RuntimeError(
+        "Database missing. Check instance/support_portal.db"
+    )
+RuntimeError: Database missing. Check instance/support_portal.db
+ok
+test_06_saved_tickets_readable (test_ticket_storage.TicketStorageTests.test_06_saved_tickets_readable)
+Verify saved tickets can be read from SQLite. ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.047s
+
+OK
+PASS: Demonstration user exists
+PASS: Empty description rejected
+PASS: No ticket created without escalation
+PASS: Ticket saved successfully
+PASS: Server-controlled user assigned
+PASS: Category, status and timestamp saved
+PASS: Confirmation contains ticket ID
+PASS: Database failure handled correctly
+PASS: Tickets readable from SQLite

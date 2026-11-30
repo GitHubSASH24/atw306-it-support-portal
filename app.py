@@ -60,7 +60,8 @@ def validate_description(raw):
 def get_guidance(category):
     guide = get_db().execute(
         """
-        SELECT troubleshooting_steps
+        SELECT guide_id, title, troubleshooting_steps,
+               source_reference
         FROM knowledge_guides
         WHERE category = ?
         ORDER BY guide_id
@@ -70,12 +71,24 @@ def get_guidance(category):
     ).fetchone()
 
     if guide:
-        return guide["troubleshooting_steps"], False
+        return {
+            "guide_id": guide["guide_id"],
+            "title": guide["title"],
+            "steps": guide["troubleshooting_steps"],
+            "source": guide["source_reference"],
+            "is_general": False
+        }
 
-    return (
-        "Restart the affected device or application. "
-        "If the issue continues, escalate to IT support."
-    ), True
+    return {
+        "guide_id": None,
+        "title": "General Troubleshooting Advice",
+        "steps": (
+            "Restart the affected device or application. "
+            "If the issue continues, escalate to IT support."
+        ),
+        "source": None,
+        "is_general": True
+    }
 
 
 @app.get("/")
@@ -106,7 +119,7 @@ def suggestions():
     category = classify(description)
 
     try:
-        guidance, is_general_guidance = get_guidance(category)
+        guide = get_guidance(category)
     except (sqlite3.Error, RuntimeError):
         app.logger.exception("Unable to load guidance")
         return "Suggestions temporarily unavailable.", 503
@@ -115,8 +128,11 @@ def suggestions():
         "support_suggestions.html",
         description=description,
         category=category,
-        guidance=guidance,
-        is_general_guidance=is_general_guidance
+        guidance=guide["steps"],
+        guide_id=guide["guide_id"],
+        guide_title=guide["title"],
+        source_reference=guide["source"],
+        is_general_guidance=guide["is_general"]
     )
 
 

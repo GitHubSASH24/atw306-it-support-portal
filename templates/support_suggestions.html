@@ -71,7 +71,28 @@
 
 
             <div class="guidance-box">
-                <p>{{ guidance }}</p>
+
+                {% if guide_title and not is_general_guidance %}
+                <h4 id="guide-title">{{ guide_title }}</h4>
+                {% endif %}
+
+                <p id="guide-steps"
+                   style="white-space: pre-line;">{{ guidance }}</p>
+
+                {% if source_reference and not is_general_guidance %}
+                <p id="guide-source">
+                    <strong>Source Reference:</strong>
+                    {{ source_reference }}
+                </p>
+                {% endif %}
+
+                {% if is_general_guidance %}
+                <p id="general-guidance-notice">
+                    No category-specific guide is currently available.
+                    This is general troubleshooting advice.
+                </p>
+                {% endif %}
+
             </div>
 
         </section>

@@ -1,0 +1,81 @@
+﻿id,keyword,category
+1,password,ACCOUNT
+2,login,ACCOUNT
+3,sign in,ACCOUNT
+4,authentication,ACCOUNT
+5,account locked,ACCOUNT
+6,credentials,ACCOUNT
+7,password reset,ACCOUNT
+8,verification code,ACCOUNT
+9,access denied,ACCOUNT
+10,MFA,ACCOUNT
+11,forgot password,ACCOUNT
+12,account recovery,ACCOUNT
+13,two-factor authentication,ACCOUNT
+14,login failed,ACCOUNT
+15,account suspended,ACCOUNT
+16,security question,ACCOUNT
+17,identity verification,ACCOUNT
+18,incorrect password,ACCOUNT
+19,permission denied,ACCOUNT
+20,SSO,ACCOUNT
+21,installation,SOFTWARE
+22,update,SOFTWARE
+23,crash,SOFTWARE
+24,freeze,SOFTWARE
+25,app error,SOFTWARE
+26,uninstall,SOFTWARE
+27,compatibility,SOFTWARE
+28,software error,SOFTWARE
+29,not responding,SOFTWARE
+30,activation,SOFTWARE
+31,app won't open,SOFTWARE
+32,installation failed,SOFTWARE
+33,software bug,SOFTWARE
+34,missing DLL,SOFTWARE
+35,licence error,SOFTWARE
+36,update failed,SOFTWARE
+37,program malfunction,SOFTWARE
+38,corrupted file,SOFTWARE
+39,software configuration,SOFTWARE
+40,unsupported version,SOFTWARE
+41,Wi-Fi,NETWORK
+42,internet,NETWORK
+43,connection timeout,NETWORK
+44,disconnected,NETWORK
+45,router,NETWORK
+46,DNS,NETWORK
+47,VPN,NETWORK
+48,network outage,NETWORK
+49,bandwidth,NETWORK
+50,ethernet,NETWORK
+51,IP address,NETWORK
+52,network adapter,NETWORK
+53,weak signal,NETWORK
+54,packet loss,NETWORK
+55,high latency,NETWORK
+56,proxy server,NETWORK
+57,network authentication,NETWORK
+58,connection dropped,NETWORK
+59,limited connectivity,NETWORK
+60,firewall,NETWORK
+61,microphone,AUDIO
+62,speaker,AUDIO
+63,headset,AUDIO
+64,no sound,AUDIO
+65,muted,AUDIO
+66,volume,AUDIO
+67,audio output,AUDIO
+68,audio input,AUDIO
+69,echo,AUDIO
+70,static noise,AUDIO
+71,distorted audio,AUDIO
+72,sound driver,AUDIO
+73,audio delay,AUDIO
+74,microphone permission,AUDIO
+75,speaker not detected,AUDIO
+76,headphone jack,AUDIO
+77,background noise,AUDIO
+78,low volume,AUDIO
+79,audio device,AUDIO
+80,sound settings,AUDIO

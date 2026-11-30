@@ -1,0 +1,25 @@
+USER-SUPPLIED TERMINAL RESULTS — TRANSCRIBED
+
+Backup: "Backup saved"
+Initial import:
+Troubleshooting guides imported successfully!
+Database initialized successfully!
+
+(1, 'ACCOUNT', 'Account and Login Troubleshooting', 'REF01; REF02')
+(4, 'AUDIO', 'Audio Troubleshooting', 'REF06; REF07; REF08')
+(3, 'NETWORK', 'Network Connectivity Troubleshooting', 'REF05')
+(2, 'SOFTWARE', 'Software Troubleshooting', '\tREF03; REF04')
+
+After repeated initialisation:
+('ACCOUNT', 1)
+('AUDIO', 1)
+('NETWORK', 1)
+('SOFTWARE', 1)
+
+After cleaning the SOFTWARE CSV reference and rerunning initialisation:
+(2, 'REF03; REF04')
+
+Ticket query after application stop:
+(2, 'NETWORK', 'My Wi-Fi connection keeps disconnecting.', 'OPEN')
+
+These results were pasted by the user; this export does not contain the working database.

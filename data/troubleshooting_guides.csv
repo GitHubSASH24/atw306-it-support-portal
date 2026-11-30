@@ -1,0 +1,21 @@
+category,title,troubleshooting_steps,source_reference
+ACCOUNT,Account and Login Troubleshooting,"1. Check that your username and password are entered correctly.
+2. Check Caps Lock and keyboard language settings.
+3. Use the official password reset or account recovery option if necessary.
+4. Check your registered authentication device if multi-factor authentication is required.
+5. Contact IT support if your account is locked or access permissions are missing.",REF01; REF02
+SOFTWARE,Software Troubleshooting,"1. Save your work if possible and restart the application.
+2. Restart your device if the problem continues.
+3. Check for available application updates.
+4. Confirm that your device meets the software requirements and that sufficient storage is available.
+5. Check the software licence or activation status if applicable.","REF03; REF04"
+NETWORK,Network Connectivity Troubleshooting,"1. Check that Wi-Fi or the wired network connection is enabled.
+2. Disconnect and reconnect to the network.
+3. Check whether other websites or online services are accessible.
+4. Restart your device and check the network signal strength.
+5. Check whether the university VPN is required or whether a network outage has been reported.",REF05
+AUDIO,Audio Troubleshooting,"1. Check that your device and application are not muted.
+2. Confirm that the correct microphone and speaker are selected.
+3. Disconnect and reconnect any external audio devices.
+4. Check that the application has permission to access your microphone.
+5. Test the microphone and audio output in another application to identify whether the issue is application-specific.",REF06; REF07; REF08
