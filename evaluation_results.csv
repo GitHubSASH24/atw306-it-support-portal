@@ -1,0 +1,41 @@
+request_id,description,expected_category,ai_prediction,baseline_prediction,ai_correct,baseline_correct
+1,The visualization tool fails to render a chart,SOFTWARE,SOFTWARE,SOFTWARE,True,True
+2,I was signed out and the campus identity service will not let me back in,ACCOUNT,ACCOUNT,SOFTWARE,True,False
+3,The recovery process cannot confirm that I own this profile,ACCOUNT,ACCOUNT,SOFTWARE,True,False
+4,My file editor loses unsaved changes after a system patch,SOFTWARE,SOFTWARE,SOFTWARE,True,True
+5,The conferencing tool selects the monitor instead of my headset for playback,AUDIO,AUDIO,AUDIO,True,True
+6,The security challenge rejects the code from my hardware token,ACCOUNT,ACCOUNT,SOFTWARE,True,False
+7,I cannot route traffic through the remote access tunnel,NETWORK,NETWORK,SOFTWARE,True,False
+8,The input meter never moves when I speak into the lapel mic,AUDIO,AUDIO,AUDIO,True,True
+9,Sound becomes choppy after I pair my wireless earbuds,AUDIO,AUDIO,AUDIO,True,True
+10,The course planning tool opens with an empty interface,SOFTWARE,SOFTWARE,SOFTWARE,True,True
+11,The recording captures loud hiss instead of speech,AUDIO,AUDIO,SOFTWARE,True,False
+12,The installer cannot verify the package signature,SOFTWARE,SOFTWARE,SOFTWARE,True,True
+13,The wireless access point refuses to assign an address to my tablet,NETWORK,NETWORK,SOFTWARE,True,False
+14,The data analysis package hangs while processing a large dataset,SOFTWARE,SOFTWARE,SOFTWARE,True,True
+15,Packets are being dropped on the connection to the university server,NETWORK,NETWORK,NETWORK,True,True
+16,The desk speakers make a popping noise whenever playback starts,AUDIO,AUDIO,AUDIO,True,True
+17,People on the webinar say my voice sounds robotic,AUDIO,AUDIO,SOFTWARE,True,False
+18,The confirmation link for my new user profile has already expired,ACCOUNT,ACCOUNT,SOFTWARE,True,False
+19,The grading program produces an exception when exporting results,SOFTWARE,SOFTWARE,SOFTWARE,True,True
+20,My passkey fails whenever I try to authenticate,ACCOUNT,ACCOUNT,SOFTWARE,True,False
+21,I am trapped in a verification loop when entering the student dashboard,ACCOUNT,ACCOUNT,SOFTWARE,True,False
+22,A compatibility warning prevents the application from starting,SOFTWARE,SOFTWARE,SOFTWARE,True,True
+23,The left channel is silent on my wired earphones,AUDIO,AUDIO,SOFTWARE,True,False
+24,The presentation video is visible but the narration is silent,AUDIO,AUDIO,SOFTWARE,True,False
+25,The residence hall switch port has no link light,NETWORK,NETWORK,SOFTWARE,True,False
+26,Campus name resolution fails for internal resources,NETWORK,NETWORK,SOFTWARE,True,False
+27,I hear my own voice twice through the classroom sound system,AUDIO,AUDIO,AUDIO,True,True
+28,My university profile was deactivated before the semester ended,ACCOUNT,ACCOUNT,SOFTWARE,True,False
+29,The campus desktop client crashes when switching workspaces,SOFTWARE,SOFTWARE,SOFTWARE,True,True
+30,My device connects to the access point but cannot reach external sites,NETWORK,NETWORK,SOFTWARE,True,False
+31,The connection to the virtual lab times out repeatedly,NETWORK,NETWORK,NETWORK,True,True
+32,The dormitory connection has severe latency at night,NETWORK,NETWORK,NETWORK,True,True
+33,The secure tunnel disconnects whenever I change networks,NETWORK,NETWORK,SOFTWARE,True,False
+34,The annotation tool exits whenever I load a scanned worksheet,SOFTWARE,SOFTWARE,SOFTWARE,True,True
+35,The lecture room amplifier emits a continuous hum,AUDIO,NETWORK,SOFTWARE,False,False
+36,My tablet cannot discover the university wireless service,NETWORK,NETWORK,SOFTWARE,True,False
+37,The sign-on service says I need an administrator to restore access,ACCOUNT,ACCOUNT,SOFTWARE,True,False
+38,My temporary enrollment credentials are no longer valid,ACCOUNT,ACCOUNT,ACCOUNT,True,True
+39,The identity provider says my access has been revoked,ACCOUNT,ACCOUNT,SOFTWARE,True,False
+40,A plugin causes the research editor to become unresponsive,SOFTWARE,SOFTWARE,SOFTWARE,True,True

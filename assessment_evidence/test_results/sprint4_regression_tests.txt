@@ -1,0 +1,17 @@
+test_failed_prediction_falls_back_to_keywords (test_classifier_flow.ClassifierFlowTest.test_failed_prediction_falls_back_to_keywords) ... ok
+test_keyword_rules_and_missing_model_fallback (test_classifier_flow.ClassifierFlowTest.test_keyword_rules_and_missing_model_fallback) ... ok
+test_training_to_ticket_through_josephs_forms (test_classifier_flow.ClassifierFlowTest.test_training_to_ticket_through_josephs_forms) ... C:\Users\josep\Downloads\atw306-it-support-portal-integration-combined-working-copy\.venv\Lib\site-packages\joblib\numpy_pickle.py:207: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  array.shape = self.shape
+ok
+test_general_and_saved_guidance_are_labelled (test_merged_guidance.MergedGuidanceTests.test_general_and_saved_guidance_are_labelled) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.340s
+
+OK
+Training CSV: C:\Users\josep\AppData\Local\Temp\tmpp1vmpqs4\fixture.csv
+SHA-256: b6a18ac1c3fbc6c0b002efb711d29e424c6f6faf1d83dc708966e80f652daade
+Training rows: 8 (ACCOUNT=2, SOFTWARE=2, NETWORK=2, AUDIO=2)
+scikit-learn: 1.8.0
+Saved model: C:\Users\josep\AppData\Local\Temp\tmpp1vmpqs4\model.joblib
