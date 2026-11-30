@@ -95,6 +95,8 @@ from staff_access import configure_staff
 from student_access import configure_students, student_required
 configure_staff(app, get_db)
 configure_students(app)
+from staff_dashboard import dashboard
+app.register_blueprint(dashboard)
 from portal_feedback import configure_feedback, error_page
 configure_feedback(app)
 

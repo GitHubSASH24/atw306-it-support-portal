@@ -1,0 +1,7 @@
+SHA-256 of Joseph source inputs, before adaptation.
+
+33bcfeb012491962ec674a7a31d7d8c58f399e1ce84153caa9eb5da816767fe7  atw306-it-support-portal-main(1).zip
+e2ddfb20dc4bc16bd6162a9fadee812b84368755e87ef1783a001f2a81d6f59f  app.py
+3c4264804574f823c8352b5120638919a961019ebc3d5e7ae1aa622b54c0db03  templates/staff_dashboard.html
+999564af59060f69bd2d707035a0d465b9656cbf1c37a096a8653b74d4b732c6  templates/ticket_detail.html
+33b3c0c843707488d1e26578814701931e77db796cf36b17733bc5a8ee40c4d6  tests/test_staff_dashboard.py

@@ -1,0 +1,4 @@
+PASS: Lowest-ID guide updated from CSV.
+PASS: Additional guide preserved unchanged.
+PASS: Repeated initialisation created no duplicates.
+Working project database was not used.
