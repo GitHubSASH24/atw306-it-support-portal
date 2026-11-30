@@ -3,4 +3,4 @@
 <title>{% block title %}IT Support Portal{% endblock %}</title>
 <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head>
 <body><header><h1>IT Support Portal</h1>{% block navigation %}<nav><a href="{{ url_for('home') }}">Sign-in options</a></nav>{% endblock %}</header>
-<main>{% block content %}{% endblock %}</main><footer>Student and IT support services</footer></body></html>
+<main>{% include 'notifications.html' %}{% block content %}{% endblock %}</main><footer>Student and IT support services</footer><script src="{{ url_for('static', filename='js/notifications.js') }}" defer></script></body></html>

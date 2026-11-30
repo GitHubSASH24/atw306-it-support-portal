@@ -4,6 +4,7 @@ import hmac
 import sqlite3
 from flask import Blueprint, abort, current_app, g, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash
+from portal_feedback import error_page
 from staff_access import csrf_token, db, validate_post
 
 students = Blueprint('students', __name__, url_prefix='/student')
@@ -29,8 +30,8 @@ def student_required(view):
         except (sqlite3.Error, RuntimeError):
             current_app.logger.exception('Unable to verify student access')
             if request.endpoint == 'suggestions':
-                return 'Suggestions temporarily unavailable.', 503
-            return 'Student portal is temporarily unavailable.', 503
+                return error_page('Suggestions temporarily unavailable.', 503)
+            return error_page('Student portal is temporarily unavailable.', 503)
         if user is None or user['role'] != 'STUDENT':
             abort(403)
         g.student_user = user
@@ -99,6 +100,19 @@ def ticket_detail(ticket_id):
         (ticket_id,),
     ).fetchall()
     return render_template('student_ticket_detail.html', ticket=ticket, history=history)
+
+
+@students.get('/tickets/<int:ticket_id>/receipt')
+@student_required
+def ticket_receipt(ticket_id):
+    # The receipt uses the same server-side ownership boundary as ticket detail.
+    ticket = db().execute(
+        'SELECT * FROM tickets WHERE ticket_id = ? AND user_id = ?',
+        (ticket_id, g.student_user['user_id']),
+    ).fetchone()
+    if ticket is None:
+        abort(404)
+    return render_template('ticket_receipt.html', ticket=ticket)
 
 
 @students.post('/logout')

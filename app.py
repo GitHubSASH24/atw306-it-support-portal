@@ -95,6 +95,8 @@ from staff_access import configure_staff
 from student_access import configure_students, student_required
 configure_staff(app, get_db)
 configure_students(app)
+from portal_feedback import configure_feedback, error_page
+configure_feedback(app)
 
 
 @app.get("/")
@@ -104,7 +106,7 @@ def home():
         try:
             user = get_db().execute('SELECT role FROM users WHERE user_id = ?', (identity,)).fetchone()
         except (sqlite3.Error, RuntimeError):
-            return 'Sign-in is temporarily unavailable.', 503
+            return error_page('Sign-in is temporarily unavailable.', 503)
         if user and user['role'] == 'STUDENT':
             return redirect(url_for('request_form'))
         if user and user['role'] == 'IT_SUPPORT':
@@ -145,7 +147,7 @@ def suggestions():
         guide = get_guidance(category)
     except (sqlite3.Error, RuntimeError):
         app.logger.exception("Unable to load guidance")
-        return "Suggestions temporarily unavailable.", 503
+        return error_page("Suggestions temporarily unavailable.", 503)
 
     return render_template(
         "support_suggestions.html",
@@ -169,12 +171,12 @@ def escalate():
         try:
             raw = json.loads(request.form["description_json"])
         except ValueError:
-            return "Invalid issue description.", 400
+            return error_page("Invalid issue description.", 400)
 
     description, error = validate_description(raw)
 
     if error:
-        return error, 400
+        return error_page(error, 400)
 
     # Never trust a user_id or category sent by the browser.
     category = classify(description)
@@ -228,17 +230,17 @@ def escalate():
                 "Ticket %s could not be read after commit",
                 ticket_id
             )
-            return (
+            return error_page(
                 "Ticket storage completed, but confirmation "
-                "is unavailable. Contact IT support."
-            ), 500
+                "is unavailable. Contact IT support.", 500
+            )
 
     except (sqlite3.Error, RuntimeError):
         app.logger.exception("Ticket storage failed")
-        return (
+        return error_page(
             "Unable to save your ticket. "
-            "Please try again later."
-        ), 503
+            "Please try again later.", 503
+        )
 
     # Confirmation is returned only after successful storage.
     return render_template(

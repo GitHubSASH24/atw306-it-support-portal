@@ -5,8 +5,9 @@ import secrets
 import sqlite3
 from pathlib import Path
 
-from flask import Blueprint, abort, current_app, g, redirect, render_template, request, session, url_for
+from flask import Blueprint, abort, current_app, flash, g, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash
+from portal_feedback import error_page
 
 staff = Blueprint('staff', __name__, url_prefix='/staff')
 
@@ -119,7 +120,11 @@ def update_status(ticket_id):
     status = request.form.get('status')
     if status not in {'OPEN', 'IN_PROGRESS', 'RESOLVED', 'CLOSED'}:
         abort(400, 'Invalid ticket status.')
-    connection = db()
+    try:
+        connection = db()
+    except (sqlite3.Error, RuntimeError):
+        current_app.logger.exception("Unable to open ticket database")
+        return error_page("Unable to update the ticket. Please try again later.", 503)
     try:
         # Reserve the writer before reading the old value for accurate history.
         connection.execute('BEGIN IMMEDIATE')
@@ -127,7 +132,8 @@ def update_status(ticket_id):
         if ticket is None:
             connection.rollback()
             abort(404)
-        if ticket['status'] != status:
+        changed = ticket['status'] != status
+        if changed:
             connection.execute('UPDATE tickets SET status = ? WHERE ticket_id = ?', (status, ticket_id))
             connection.execute('INSERT INTO ticket_history (ticket_id, changed_by, field_changed, old_value, new_value) VALUES (?, ?, ?, ?, ?)',
                                (ticket_id, g.staff_user['user_id'], 'status', ticket['status'], status))
@@ -135,7 +141,11 @@ def update_status(ticket_id):
     except sqlite3.Error:
         connection.rollback()
         current_app.logger.exception('Staff ticket update failed')
-        return 'Unable to update the ticket. No changes were saved. Please try again later.', 503
+        return error_page('Unable to update the ticket. No changes were saved. Please try again later.', 503)
+    if changed:
+        flash(f'Ticket {ticket_id} status updated to {status}.', 'success')
+    else:
+        flash(f'Ticket {ticket_id} already has status {status}.', 'info')
     return redirect(url_for('staff.tickets'))
 
 

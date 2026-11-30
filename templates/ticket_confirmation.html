@@ -115,9 +115,9 @@
                 Submit Another Request
             </a>
 
-            <button type="button" onclick="window.print()" class="confirmation-print-button">
-                Print Ticket Confirmation
-            </button>
+            <a href="{{ url_for('students.ticket_receipt', ticket_id=ticket_id) }}" class="button confirmation-print-button">
+                View / Print Ticket Receipt
+            </a>
 
         </section>
 
