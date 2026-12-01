@@ -1,0 +1,40 @@
+test_01_staff_login_page (test_staff_dashboard.Sprint5StaffDashboardTests.test_01_staff_login_page) ... ok
+test_02_it_support_login (test_staff_dashboard.Sprint5StaffDashboardTests.test_02_it_support_login) ... ok
+test_03_staff_role_login (test_staff_dashboard.Sprint5StaffDashboardTests.test_03_staff_role_login) ... ok
+test_04_student_login_rejected (test_staff_dashboard.Sprint5StaffDashboardTests.test_04_student_login_rejected) ... ok
+test_05_invalid_password_rejected (test_staff_dashboard.Sprint5StaffDashboardTests.test_05_invalid_password_rejected) ... ok
+test_06_unauthorised_dashboard_access (test_staff_dashboard.Sprint5StaffDashboardTests.test_06_unauthorised_dashboard_access) ... ok
+test_07_unauthorised_ticket_update (test_staff_dashboard.Sprint5StaffDashboardTests.test_07_unauthorised_ticket_update) ... ok
+test_08_dashboard_ticket_display (test_staff_dashboard.Sprint5StaffDashboardTests.test_08_dashboard_ticket_display) ... ok
+test_09_ticket_detail_display (test_staff_dashboard.Sprint5StaffDashboardTests.test_09_ticket_detail_display) ... ok
+test_10_corrected_category_saved (test_staff_dashboard.Sprint5StaffDashboardTests.test_10_corrected_category_saved) ... ok
+test_11_all_valid_status_updates (test_staff_dashboard.Sprint5StaffDashboardTests.test_11_all_valid_status_updates) ... ok
+test_12_invalid_category_rejected (test_staff_dashboard.Sprint5StaffDashboardTests.test_12_invalid_category_rejected) ... ok
+test_13_invalid_status_rejected (test_staff_dashboard.Sprint5StaffDashboardTests.test_13_invalid_status_rejected) ... ok
+test_14_original_data_preserved (test_staff_dashboard.Sprint5StaffDashboardTests.test_14_original_data_preserved) ... ok
+test_15_audit_history_accuracy (test_staff_dashboard.Sprint5StaffDashboardTests.test_15_audit_history_accuracy) ... ok
+test_16_staff_identity_cannot_be_forged (test_staff_dashboard.Sprint5StaffDashboardTests.test_16_staff_identity_cannot_be_forged) ... ok
+test_17_unchanged_values_no_audit (test_staff_dashboard.Sprint5StaffDashboardTests.test_17_unchanged_values_no_audit) ... ok
+test_18_missing_ticket_returns_404 (test_staff_dashboard.Sprint5StaffDashboardTests.test_18_missing_ticket_returns_404) ... ok
+test_19_invalid_csrf_rejected (test_staff_dashboard.Sprint5StaffDashboardTests.test_19_invalid_csrf_rejected) ... ok
+test_20_transaction_rollback (test_staff_dashboard.Sprint5StaffDashboardTests.test_20_transaction_rollback) ... [2026-11-30 20:42:24,306] ERROR in app: Ticket update failed
+Traceback (most recent call last):
+  File "C:\Users\josep\Downloads\atw306-it-support-portal-main\app.py", line 929, in staff_ticket_update
+    db.execute(
+    ~~~~~~~~~~^
+        """
+        ^^^
+    ...<19 lines>...
+        )
+        ^
+    )
+    ^
+sqlite3.IntegrityError: Simulated audit storage failure
+ok
+test_21_persistent_ticket_updates (test_staff_dashboard.Sprint5StaffDashboardTests.test_21_persistent_ticket_updates) ... ok
+test_22_staff_logout (test_staff_dashboard.Sprint5StaffDashboardTests.test_22_staff_logout) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 6.113s
+
+OK
