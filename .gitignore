@@ -229,3 +229,6 @@ __marimo__/
 *.sqlite3-journal
 # Uploaded database snapshots kept outside version control
 backups/
+
+# Local session signing secret
+instance/session-secret.key

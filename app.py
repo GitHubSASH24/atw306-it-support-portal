@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 import sqlite3
 
-from flask import Flask, g, render_template, request
+from flask import Flask, g, render_template, request, redirect, session, url_for
 
 from classifier import build_classifier
 
@@ -12,7 +12,7 @@ app = Flask(__name__)
 
 DATABASE = Path(app.root_path) / "instance" / "support_portal.db"
 
-# Identity is controlled by Flask, not by the browser.
+# Legacy fixture email; runtime ticket ownership comes from the signed-in user.
 DEMO_EMAIL = "student@example.com"
 MAX_DESCRIPTION_LENGTH = 5000
 classify = build_classifier(
@@ -91,12 +91,37 @@ def get_guidance(category):
     }
 
 
+from staff_access import configure_staff
+from student_access import configure_students, student_required
+configure_staff(app, get_db)
+configure_students(app)
+from portal_feedback import configure_feedback, error_page
+configure_feedback(app)
+
+
 @app.get("/")
 def home():
-    return render_template("request_form.html")
+    identity = session.get('user_id')
+    if type(identity) is int:
+        try:
+            user = get_db().execute('SELECT role FROM users WHERE user_id = ?', (identity,)).fetchone()
+        except (sqlite3.Error, RuntimeError):
+            return error_page('Sign-in is temporarily unavailable.', 503)
+        if user and user['role'] == 'STUDENT':
+            return redirect(url_for('request_form'))
+        if user and user['role'] == 'IT_SUPPORT':
+            return redirect(url_for('staff.tickets'))
+    return render_template('sign_in_choice.html')
+
+
+@app.get('/requests')
+@student_required
+def request_form():
+    return render_template('request_form.html')
 
 
 @app.route("/suggestions", methods=["GET", "POST"])
+@student_required
 def suggestions():
     if request.method == "GET":
         return render_template(
@@ -122,7 +147,7 @@ def suggestions():
         guide = get_guidance(category)
     except (sqlite3.Error, RuntimeError):
         app.logger.exception("Unable to load guidance")
-        return "Suggestions temporarily unavailable.", 503
+        return error_page("Suggestions temporarily unavailable.", 503)
 
     return render_template(
         "support_suggestions.html",
@@ -137,6 +162,7 @@ def suggestions():
 
 
 @app.post("/escalate")
+@student_required
 def escalate():
     # JSON preserves the whitespace of the original form submission.
     # The plain field also supports existing direct POST callers.
@@ -145,12 +171,12 @@ def escalate():
         try:
             raw = json.loads(request.form["description_json"])
         except ValueError:
-            return "Invalid issue description.", 400
+            return error_page("Invalid issue description.", 400)
 
     description, error = validate_description(raw)
 
     if error:
-        return error, 400
+        return error_page(error, 400)
 
     # Never trust a user_id or category sent by the browser.
     category = classify(description)
@@ -158,19 +184,8 @@ def escalate():
     try:
         db = get_db()
 
-        # Resolve the demonstration user from the database.
-        user = db.execute(
-            """
-            SELECT user_id
-            FROM users
-            WHERE email = ? AND role = 'STUDENT'
-            """,
-            (DEMO_EMAIL,)
-        ).fetchone()
-
-        if user is None:
-            app.logger.error("Demo student account not found")
-            return "Demonstration user is not configured.", 503
+        # The authenticated account is verified against the database per request.
+        user = g.student_user
 
         # Transaction commits before confirmation.
         with db:
@@ -215,17 +230,17 @@ def escalate():
                 "Ticket %s could not be read after commit",
                 ticket_id
             )
-            return (
+            return error_page(
                 "Ticket storage completed, but confirmation "
-                "is unavailable. Contact IT support."
-            ), 500
+                "is unavailable. Contact IT support.", 500
+            )
 
     except (sqlite3.Error, RuntimeError):
         app.logger.exception("Ticket storage failed")
-        return (
+        return error_page(
             "Unable to save your ticket. "
-            "Please try again later."
-        ), 503
+            "Please try again later.", 503
+        )
 
     # Confirmation is returned only after successful storage.
     return render_template(
@@ -239,9 +254,17 @@ def escalate():
 
 
 @app.get("/resolved")
+@student_required
 def resolved():
     return render_template("issue_resolved.html")
 
 
+@app.after_request
+def prevent_private_page_caching(response):
+    if response.mimetype == 'text/html':
+        response.headers['Cache-Control'] = 'no-store'
+    return response
+
+
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=os.environ.get("PORTAL_DEBUG") == "1")

@@ -80,8 +80,9 @@ textarea:focus {
     outline: 2px solid #a58de0;
 }
 
-/* Submit button */
-button {
+/* Shared styling for form buttons and navigation actions. */
+button,
+a.button {
     align-self: flex-end;
     padding: 14px 30px;
     background-color: #7655b5;
@@ -90,9 +91,21 @@ button {
     color: #ffffff;
     font-size: 16px;
     cursor: pointer;
+    display: inline-block;
+    font-family: inherit;
+    line-height: normal;
+    text-align: center;
+    text-decoration: none;
+    max-width: 100%;
+    overflow-wrap: anywhere;
 }
 
-button:hover {
+a.button:visited {
+    color: #ffffff;
+}
+
+button:hover,
+a.button:hover {
     background-color: #8d6bc9;
 }
 
@@ -559,4 +572,59 @@ footer p {
     color: #a69bb8;
     font-size: 16px;
     cursor: default;
+}
+/* Account entry and personal ticket views */
+.sign-in-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.sign-in-card, .ticket-card { background: #302740; padding: 24px; border-radius: 12px; border: 1px solid #695080; }
+.sign-in-card p { margin: 16px 0 24px; }
+.portal-intro { margin-bottom: 32px; }
+.eyebrow { font-size: 12px; letter-spacing: .12em; color: #d2bced; }
+.login-panel { max-width: 520px; margin: 0 auto; }
+.login-panel input { display: block; width: 100%; padding: 12px; border: 1px solid #8b789e; border-radius: 6px; font: inherit; box-sizing: border-box; }
+.nav-logout { display: inline; margin: 0; padding: 0; }
+.nav-logout button { padding: 7px 14px; }
+header nav { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.preserve-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 640px) { .sign-in-options { grid-template-columns: 1fr; } }
+
+.sign-in-card .button, .ticket-card a { color: #fff; }
+.sign-in-card .button { display: inline-block; padding: 12px 20px; background: #7655b5; border-radius: 6px; text-decoration: none; }
+.sign-in-card .button:hover { background: #8d6bc9; }
+.login-panel input { background: #fff; color: #211936; }
+.login-panel a, main > a { color: #e0caff; }
+.ticket-card { margin: 18px 0; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #e0caff; outline-offset: 3px; }
+@media (max-width: 640px) { header { padding: 20px; flex-wrap: wrap; gap: 18px; } main { padding: 0 20px; margin: 32px auto; } }
+
+
+/* Persistent action feedback and printable ticket receipts. */
+.notifications { margin-bottom: 1.5rem; }
+.notice { display: flex; gap: 1rem; align-items: center; justify-content: space-between; padding: 1rem 1.25rem; margin-bottom: 1rem; border: 1px solid; border-radius: 10px; }
+.notice p { margin: 0; overflow-wrap: anywhere; }
+.notice-success { background: #153d32; border-color: #71d5ad; color: #f1fff8; }
+.notice-info { background: #233758; border-color: #a8c8ff; color: #f3f7ff; }
+.notice-error { background: #502331; border-color: #ffacba; color: #fff5f6; }
+.notice .notice-dismiss { margin: 0; padding: .5rem .75rem; flex-shrink: 0; }
+.notice-dismiss[hidden] { display: none; }
+.receipt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+.receipt-actions button { margin: 0; }
+.ticket-receipt { padding: clamp(1.25rem, 4vw, 3rem); border: 1px solid #75658a; border-radius: 12px; background: #fff; color: #202333; }
+.ticket-receipt h2, .ticket-receipt h3 { color: #302143; }
+.receipt-brand { letter-spacing: .1em; font-size: .85rem; }
+.receipt-number { font-size: 1.5rem; font-weight: bold; }
+.receipt-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; padding: 1.25rem 0; border-top: 1px solid #ccc; border-bottom: 1px solid #ccc; }
+.receipt-fields dt { font-weight: bold; }
+.receipt-fields dd { margin: .4rem 0 0; overflow-wrap: anywhere; }
+.receipt-description { padding: 1rem; background: #f2eff6; }
+.receipt-note { font-size: .9rem; border-top: 1px solid #ccc; padding-top: 1rem; }
+@media (max-width: 600px) { .receipt-fields { grid-template-columns: 1fr; } .notice { align-items: flex-start; flex-wrap: wrap; } }
+@media print {
+  @page { margin: 18mm; }
+  html, body { background: white !important; color: black !important; font-size: 11pt; }
+  header, footer, nav, .receipt-actions, .notifications, .notice { display: none !important; }
+  main { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+  .ticket-receipt { border: 0; border-radius: 0; padding: 0; background: white !important; color: black !important; }
+  .ticket-receipt h2, .ticket-receipt h3 { color: black !important; }
+  .receipt-fields > div { break-inside: avoid; }
+  .receipt-description { background: white; white-space: pre-wrap; overflow-wrap: anywhere; }
 }

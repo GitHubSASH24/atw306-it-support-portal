@@ -9,6 +9,7 @@ from unittest import TestCase
 from unittest.mock import patch
 
 import app as portal
+from auth_fixtures import student_client
 from classifier import ai_classify, build_classifier, keyword_classify
 from train_classifier import train
 from contextlib import closing
@@ -55,7 +56,7 @@ class ClassifierFlowTest(TestCase):
                 )
 
             with patch.object(portal, "DATABASE", database), patch.object(portal, "classify", predictor):
-                client = portal.app.test_client()
+                client = student_client(portal)
                 self.assertEqual(client.post("/suggestions", data={"description": " \t"}).status_code, 400)
                 self.assertEqual(client.post("/suggestions", data={"description": "x" * 5001}).status_code, 400)
                 response = client.post("/suggestions", data={"description": description})
