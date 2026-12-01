@@ -130,7 +130,10 @@ class Sprint4Tests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn(b"Network Test Guide", response.data)
         self.assertIn(b"Check your network connection.", response.data)
-        self.assertIn(b"Sprint 4 test fixture", response.data)
+        # Sprint 5.1: Internal source references must not be displayed.
+        self.assertNotIn(b"Sprint 4 test fixture", response.data)
+        self.assertNotIn(b"Source Reference:", response.data)
+        self.assertNotIn(b'id="guide-source"', response.data)
 
         self.assertNotIn(
             b"General Troubleshooting Advice",
@@ -222,8 +225,8 @@ class Sprint4Tests(TestCase):
         with closing(sqlite3.connect(self.database)) as db:
 
             guide = db.execute("""
-                SELECT title, category
-                FROM knowledge_guides
+            SELECT title, category, source_reference
+            FROM knowledge_guides
             """).fetchone()
 
             ticket = db.execute("""
@@ -235,7 +238,7 @@ class Sprint4Tests(TestCase):
 
         self.assertEqual(
             guide,
-            ("Network Test Guide", "NETWORK")
+            ("Network Test Guide", "NETWORK", "Sprint 4 test fixture")
         )
 
         self.assertEqual(
