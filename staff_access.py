@@ -108,8 +108,8 @@ def login():
 @staff.get('/tickets')
 @support_required
 def tickets():
-    rows = db().execute('SELECT ticket_id, original_description, status FROM tickets ORDER BY ticket_id DESC').fetchall()
-    return render_template('staff_tickets.html', tickets=rows)
+    from staff_dashboard import render_overview
+    return render_overview()
 
 
 @staff.post('/tickets/<int:ticket_id>/status')

@@ -628,3 +628,45 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
   .receipt-fields > div { break-inside: avoid; }
   .receipt-description { background: white; white-space: pre-wrap; overflow-wrap: anywhere; }
 }
+
+
+/* Task 4.2 staff dashboard, integrated into the shared portal theme. */
+.staff-workspace .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; margin: 1.5rem 0 2rem; }
+.staff-workspace .summary-card { background: #302a40; border: 1px solid #675b7b; border-left: 4px solid #a58de0; border-radius: 10px; padding: 1.25rem; }
+.staff-workspace .summary-card h2 { margin: 0 0 .5rem; }
+.staff-workspace .summary-card p { margin: 0; }
+.staff-workspace .card-open { border-left-color: #f4c772; }
+.staff-workspace .card-in_progress { border-left-color: #a8c8ff; }
+.staff-workspace .card-resolved { border-left-color: #71d5ad; }
+.staff-workspace .card-closed { border-left-color: #c8c2d4; }
+.staff-workspace .panel, .staff-workspace .ticket-section { background: #302a40; border: 1px solid #675b7b; padding: clamp(1rem, 3vw, 1.75rem); border-radius: 10px; margin: 1.5rem 0; }
+.staff-workspace .table-wrapper { overflow-x: auto; }
+.staff-workspace table { width: 100%; border-collapse: collapse; }
+.staff-workspace th, .staff-workspace td { padding: .85rem; border-bottom: 1px solid #675b7b; text-align: left; vertical-align: top; }
+.staff-workspace th { background: #211936; }
+.staff-workspace .description { white-space: pre-wrap; overflow-wrap: anywhere; }
+.staff-workspace td.description { min-width: 200px; max-width: 340px; }
+.staff-workspace .ticket-information { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.staff-workspace .information-item { overflow-wrap: anywhere; }
+.staff-workspace .information-item strong { display: block; margin-bottom: .5rem; }
+.staff-workspace select { width: 100%; max-width: 480px; padding: .75rem; color: #211936; background: white; border: 1px solid #a58de0; border-radius: 6px; font: inherit; }
+.staff-workspace .help-text, .staff-workspace .read-only { color: #d1c8e0; }
+.staff-workspace .status { display: inline-block; padding: .35rem .6rem; border-radius: 8px; white-space: nowrap; background: #514568; }
+.staff-workspace .status-open { color: #ffe2a7; }
+.staff-workspace .status-in_progress { color: #c8dcff; }
+.staff-workspace .status-resolved { color: #a2f1cf; }
+.staff-workspace .status-closed { color: #e4deed; }
+.staff-workspace td .button { padding: .6rem 1rem; }
+.staff-workspace .empty-message { padding: 1rem 0; }
+.staff-workspace form label { font-size: 1rem; font-weight: bold; }
+
+.staff-workspace td .button {
+    white-space: nowrap;
+    overflow-wrap: normal;
+    min-width: 90px;
+}
+
+.staff-workspace th:last-child,
+.staff-workspace td:last-child {
+    min-width: 120px;
+}
