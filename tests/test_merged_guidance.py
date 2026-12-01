@@ -31,3 +31,17 @@ class MergedGuidanceTests(TestCase):
                 self.assertIn(b'Recommended Troubleshooting Steps', response.data)
                 self.assertIn(b'Fixture guidance only', response.data)
                 self.assertNotIn(b'General Troubleshooting Advice', response.data)
+
+                # Sprint 5.1: Internal source references must not be exposed to students.
+                self.assertNotIn(b'Source Reference:', response.data)
+                self.assertNotIn(b'id="guide-source"', response.data)
+                self.assertNotIn(b'test fixture', response.data)
+
+                # Verify that source references remain stored for traceability.
+                with closing(sqlite3.connect(database)) as db:
+                    stored_reference = db.execute(
+                        'SELECT source_reference FROM knowledge_guides WHERE category = ?',
+                        ('AUDIO',)
+                    ).fetchone()
+
+                self.assertEqual(stored_reference, ('test fixture',))
