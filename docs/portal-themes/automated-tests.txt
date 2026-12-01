@@ -1,0 +1,92 @@
+test_missing_unrecognised_and_external_destinations_rejected (test_account_choice.AccountChoiceTests.test_missing_unrecognised_and_external_destinations_rejected) ... ok
+test_valid_account_choices_navigate_without_creating_identity (test_account_choice.AccountChoiceTests.test_valid_account_choices_navigate_without_creating_identity) ... ok
+test_failed_prediction_falls_back_to_keywords (test_classifier_flow.ClassifierFlowTest.test_failed_prediction_falls_back_to_keywords) ... ok
+test_keyword_rules_and_missing_model_fallback (test_classifier_flow.ClassifierFlowTest.test_keyword_rules_and_missing_model_fallback) ... ok
+test_training_to_ticket_through_josephs_forms (test_classifier_flow.ClassifierFlowTest.test_training_to_ticket_through_josephs_forms) ... ok
+test_clear_correction_restores_original_effective_category (test_dashboard_integration.DashboardIntegrationTests.test_clear_correction_restores_original_effective_category) ... ok
+test_correction_visible_to_owner_and_receipt_but_not_other_student (test_dashboard_integration.DashboardIntegrationTests.test_correction_visible_to_owner_and_receipt_but_not_other_student) ... ok
+test_dashboard_aliases_history_and_escaping (test_dashboard_integration.DashboardIntegrationTests.test_dashboard_aliases_history_and_escaping) ... ok
+test_general_staff_and_revoked_support_denied_on_new_routes (test_dashboard_integration.DashboardIntegrationTests.test_general_staff_and_revoked_support_denied_on_new_routes) ... ok
+test_new_routes_reuse_role_and_csrf_guards (test_dashboard_integration.DashboardIntegrationTests.test_new_routes_reuse_role_and_csrf_guards) ... ok
+test_general_and_saved_guidance_are_labelled (test_merged_guidance.MergedGuidanceTests.test_general_and_saved_guidance_are_labelled) ... ok
+test_database_unavailable_has_actionable_feedback (test_receipts_feedback.ReceiptFeedbackTests.test_database_unavailable_has_actionable_feedback) ... ok
+test_failed_transaction_shows_error_without_success (test_receipts_feedback.ReceiptFeedbackTests.test_failed_transaction_shows_error_without_success) ... ok
+test_no_change_notification_does_not_add_history (test_receipts_feedback.ReceiptFeedbackTests.test_no_change_notification_does_not_add_history) ... ok
+test_owner_receipt_uses_saved_record_and_print_controls (test_receipts_feedback.ReceiptFeedbackTests.test_owner_receipt_uses_saved_record_and_print_controls) ... ok
+test_receipt_access_boundaries (test_receipts_feedback.ReceiptFeedbackTests.test_receipt_access_boundaries) ... ok
+test_receipt_is_read_only_and_escapes_description (test_receipts_feedback.ReceiptFeedbackTests.test_receipt_is_read_only_and_escapes_description) ... ok
+test_receipt_links_on_confirmation_and_ticket_detail (test_receipts_feedback.ReceiptFeedbackTests.test_receipt_links_on_confirmation_and_ticket_detail) ... ok
+test_receipt_reflects_current_status_and_corrected_category (test_receipts_feedback.ReceiptFeedbackTests.test_receipt_reflects_current_status_and_corrected_category) ... ok
+test_rejections_retain_status_and_do_not_change_ticket (test_receipts_feedback.ReceiptFeedbackTests.test_rejections_retain_status_and_do_not_change_ticket) ... ok
+test_success_notification_after_commit_and_only_once (test_receipts_feedback.ReceiptFeedbackTests.test_success_notification_after_commit_and_only_once) ... ok
+test_01_missing_guide_fallback (test_sprint4_guidance.Sprint4Tests.test_01_missing_guide_fallback) ... ok
+test_02_stored_guide_display (test_sprint4_guidance.Sprint4Tests.test_02_stored_guide_display) ... ok
+test_03_original_description_preserved (test_sprint4_guidance.Sprint4Tests.test_03_original_description_preserved) ... ok
+test_04_resolved_workflow (test_sprint4_guidance.Sprint4Tests.test_04_resolved_workflow) ... ok
+test_05_escalation_workflow (test_sprint4_guidance.Sprint4Tests.test_05_escalation_workflow) ... ok
+test_06_database_persistence (test_sprint4_guidance.Sprint4Tests.test_06_database_persistence) ... ok
+test_07_database_failure_handling (test_sprint4_guidance.Sprint4Tests.test_07_database_failure_handling) ... ok
+test_bad_password_and_non_support_login (test_staff_access.StaffAccessTests.test_bad_password_and_non_support_login) ... ok
+test_browser_identity_fields_rejected (test_staff_access.StaffAccessTests.test_browser_identity_fields_rejected) ... ok
+test_forged_session_role_does_not_grant_access (test_staff_access.StaffAccessTests.test_forged_session_role_does_not_grant_access) ... ok
+test_history_failure_rolls_back_ticket (test_staff_access.StaffAccessTests.test_history_failure_rolls_back_ticket) ... ok
+test_login_requires_csrf (test_staff_access.StaffAccessTests.test_login_requires_csrf) ... ok
+test_login_role_injection_rejected (test_staff_access.StaffAccessTests.test_login_role_injection_rejected) ... ok
+test_logout_clears_session_and_blocks_update (test_staff_access.StaffAccessTests.test_logout_clears_session_and_blocks_update) ... ok
+test_missing_invalid_csrf_and_invalid_status (test_staff_access.StaffAccessTests.test_missing_invalid_csrf_and_invalid_status) ... ok
+test_server_role_checked_each_request (test_staff_access.StaffAccessTests.test_server_role_checked_each_request) ... ok
+test_signed_out_routes_do_not_mutate (test_staff_access.StaffAccessTests.test_signed_out_routes_do_not_mutate) ... ok
+test_status_update_records_server_identity (test_staff_access.StaffAccessTests.test_status_update_records_server_identity) ... ok
+test_valid_hash_login_and_session (test_staff_access.StaffAccessTests.test_valid_hash_login_and_session) ... ok
+test_01_staff_login_page (test_staff_dashboard.Sprint5StaffDashboardTests.test_01_staff_login_page) ... ok
+test_02_it_support_login (test_staff_dashboard.Sprint5StaffDashboardTests.test_02_it_support_login) ... ok
+test_03_general_staff_role_rejected (test_staff_dashboard.Sprint5StaffDashboardTests.test_03_general_staff_role_rejected) ... ok
+test_04_student_login_rejected (test_staff_dashboard.Sprint5StaffDashboardTests.test_04_student_login_rejected) ... ok
+test_05_invalid_password_rejected (test_staff_dashboard.Sprint5StaffDashboardTests.test_05_invalid_password_rejected) ... ok
+test_06_unauthorised_dashboard_access (test_staff_dashboard.Sprint5StaffDashboardTests.test_06_unauthorised_dashboard_access) ... ok
+test_07_unauthorised_ticket_update (test_staff_dashboard.Sprint5StaffDashboardTests.test_07_unauthorised_ticket_update) ... ok
+test_08_dashboard_ticket_display (test_staff_dashboard.Sprint5StaffDashboardTests.test_08_dashboard_ticket_display) ... ok
+test_09_ticket_detail_display (test_staff_dashboard.Sprint5StaffDashboardTests.test_09_ticket_detail_display) ... ok
+test_10_corrected_category_saved (test_staff_dashboard.Sprint5StaffDashboardTests.test_10_corrected_category_saved) ... ok
+test_11_all_valid_status_updates (test_staff_dashboard.Sprint5StaffDashboardTests.test_11_all_valid_status_updates) ... ok
+test_12_invalid_category_rejected (test_staff_dashboard.Sprint5StaffDashboardTests.test_12_invalid_category_rejected) ... ok
+test_13_invalid_status_rejected (test_staff_dashboard.Sprint5StaffDashboardTests.test_13_invalid_status_rejected) ... ok
+test_14_original_data_preserved (test_staff_dashboard.Sprint5StaffDashboardTests.test_14_original_data_preserved) ... ok
+test_15_audit_history_accuracy (test_staff_dashboard.Sprint5StaffDashboardTests.test_15_audit_history_accuracy) ... ok
+test_16_staff_identity_cannot_be_forged (test_staff_dashboard.Sprint5StaffDashboardTests.test_16_staff_identity_cannot_be_forged) ... ok
+test_17_unchanged_values_no_audit (test_staff_dashboard.Sprint5StaffDashboardTests.test_17_unchanged_values_no_audit) ... ok
+test_18_missing_ticket_returns_404 (test_staff_dashboard.Sprint5StaffDashboardTests.test_18_missing_ticket_returns_404) ... ok
+test_19_invalid_csrf_rejected (test_staff_dashboard.Sprint5StaffDashboardTests.test_19_invalid_csrf_rejected) ... ok
+test_20_transaction_rollback (test_staff_dashboard.Sprint5StaffDashboardTests.test_20_transaction_rollback) ... [2026-12-01 00:29:51,192] ERROR in staff_dashboard: Ticket update failed
+Traceback (most recent call last):
+  File "/workspace/scratch/68667bce5951/tmp/login-work/portal-themes/staff_dashboard.py", line 277, in update_ticket
+    db.execute(
+sqlite3.IntegrityError: Simulated audit storage failure
+ok
+test_21_persistent_ticket_updates (test_staff_dashboard.Sprint5StaffDashboardTests.test_21_persistent_ticket_updates) ... ok
+test_22_staff_logout (test_staff_dashboard.Sprint5StaffDashboardTests.test_22_staff_logout) ... ok
+test_csrf_prevents_student_posts (test_student_access.StudentAccessTests.test_csrf_prevents_student_posts) ... ok
+test_empty_ticket_list (test_student_access.StudentAccessTests.test_empty_ticket_list) ... ok
+test_forged_identity_and_category_rejected (test_student_access.StudentAccessTests.test_forged_identity_and_category_rejected) ... ok
+test_list_and_detail_only_own_tickets (test_student_access.StudentAccessTests.test_list_and_detail_only_own_tickets) ... ok
+test_login_csrf_and_role_injection (test_student_access.StudentAccessTests.test_login_csrf_and_role_injection) ... ok
+test_login_rotates_token_and_uses_stored_identity (test_student_access.StudentAccessTests.test_login_rotates_token_and_uses_stored_identity) ... ok
+test_logout_and_reentry (test_student_access.StudentAccessTests.test_logout_and_reentry) ... ok
+test_role_and_deleted_user_rechecked (test_student_access.StudentAccessTests.test_role_and_deleted_user_rechecked) ... ok
+test_signed_out_routes (test_student_access.StudentAccessTests.test_signed_out_routes) ... ok
+test_staff_cannot_submit_as_student (test_student_access.StudentAccessTests.test_staff_cannot_submit_as_student) ... ok
+test_staff_update_visible_to_owner (test_student_access.StudentAccessTests.test_staff_update_visible_to_owner) ... ok
+test_student_cannot_access_staff (test_student_access.StudentAccessTests.test_student_cannot_access_staff) ... ok
+test_ticket_ownership_and_description_preserved (test_student_access.StudentAccessTests.test_ticket_ownership_and_description_preserved) ... ok
+test_two_sign_in_options (test_student_access.StudentAccessTests.test_two_sign_in_options) ... ok
+test_wrong_password_unknown_account_and_wrong_role (test_student_access.StudentAccessTests.test_wrong_password_unknown_account_and_wrong_role) ... ok
+
+----------------------------------------------------------------------
+Ran 77 tests in 14.551s
+
+OK
+Training CSV: /tmp/tmp011w3xtp/fixture.csv
+SHA-256: b6a18ac1c3fbc6c0b002efb711d29e424c6f6faf1d83dc708966e80f652daade
+Training rows: 8 (ACCOUNT=2, SOFTWARE=2, NETWORK=2, AUDIO=2)
+scikit-learn: 1.8.0
+Saved model: /tmp/tmp011w3xtp/model.joblib

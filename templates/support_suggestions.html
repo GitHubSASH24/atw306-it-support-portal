@@ -10,6 +10,7 @@
     </title>
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+{% include 'theme_assets.html' %}
 </head>
 
 <body>
@@ -19,6 +20,7 @@
         <h1>Student Support Portal</h1>
 
         {% include 'student_nav.html' %}
+    {% include 'theme_toggle.html' %}
     </header>
 
     <!-- MAIN CONTENT -->
